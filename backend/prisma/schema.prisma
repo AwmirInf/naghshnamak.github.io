@@ -1,0 +1,131 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Role {
+  ADMIN
+  STAFF
+}
+
+enum CourseType {
+  COURSE
+  WORKSHOP
+}
+
+enum LeadStatus {
+  NEW
+  CONTACTED
+  ENROLLED
+  REJECTED
+}
+
+model User {
+  id           Int      @id @default(autoincrement())
+  name         String
+  email        String   @unique
+  phone        String?
+  passwordHash String
+  role         Role     @default(STAFF)
+  isActive     Boolean  @default(true)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  assignedLeads Lead[] @relation("AssignedLeads")
+}
+
+model Department {
+  id          Int      @id @default(autoincrement())
+  slug        String   @unique
+  title       String
+  description String?
+  image       String?
+  sortOrder   Int      @default(0)
+  isActive    Boolean  @default(true)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  courses Course[]
+}
+
+model Course {
+  id              Int        @id @default(autoincrement())
+  slug            String     @unique
+  title           String
+  type            CourseType @default(COURSE)
+  departmentId    Int?
+  department      Department? @relation(fields: [departmentId], references: [id], onDelete: SetNull)
+  summary         String?
+  description     String?
+  curriculum      Json?
+  image           String?
+  price           Int        @default(0)
+  discountPercent Int        @default(0)
+  durationText    String?
+  scheduleText    String?
+  capacity        Int?
+  isActive        Boolean    @default(true)
+  isFeatured      Boolean    @default(false)
+  sortOrder       Int        @default(0)
+  createdAt       DateTime   @default(now())
+  updatedAt       DateTime   @updatedAt
+
+  leads     Lead[]
+  discounts Discount[]
+}
+
+model Discount {
+  id        Int       @id @default(autoincrement())
+  code      String    @unique
+  title     String?
+  percent   Int
+  courseId  Int?
+  course    Course?   @relation(fields: [courseId], references: [id], onDelete: SetNull)
+  maxUses   Int?
+  usedCount Int       @default(0)
+  startsAt  DateTime?
+  expiresAt DateTime?
+  isActive  Boolean   @default(true)
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+
+  leads Lead[]
+}
+
+model Lead {
+  id             Int        @id @default(autoincrement())
+  fullName       String
+  phone          String
+  departmentText String?
+  message        String?
+  courseId       Int?
+  course         Course?    @relation(fields: [courseId], references: [id], onDelete: SetNull)
+  discountId     Int?
+  discount       Discount?  @relation(fields: [discountId], references: [id], onDelete: SetNull)
+  status         LeadStatus @default(NEW)
+  adminNote      String?
+  assignedToId   Int?
+  assignedTo     User?      @relation("AssignedLeads", fields: [assignedToId], references: [id], onDelete: SetNull)
+  createdAt      DateTime   @default(now())
+  updatedAt      DateTime   @updatedAt
+}
+
+model Setting {
+  key       String   @id
+  value     String
+  updatedAt DateTime @updatedAt
+}
+
+model ActivityLog {
+  id        Int      @id @default(autoincrement())
+  userId    Int?
+  action    String
+  entity    String?
+  entityId  Int?
+  detail    String?
+  createdAt DateTime @default(now())
+}

@@ -1,0 +1,1316 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>صفحه اصلی | آموزشگاه نقش و نمک</title>
+    <link href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css" rel="stylesheet" type="text/css" />
+    <script>
+(function() {
+    const savedTheme = localStorage.getItem("nn-theme");
+    if (savedTheme === "dark") {
+        document.documentElement.setAttribute("data-theme", "dark");
+    }
+})();
+</script>
+    <style>
+:root {
+    --bg-white: #ffffff;
+    --bg-offwhite: #fafafa;
+    --text-black: #141414;
+    --text-gray: #555555;
+    --gold-primary: #c59d5f;
+    --gold-dark: #9e7b43;
+    --gold-light: #f4ece0;
+    --border-color: #eaeaea;
+}
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Vazirmatn', sans-serif;
+}
+body {
+    background-color: var(--bg-white);
+    color: var(--text-black);
+    line-height: 1.75;
+    overflow-x: hidden;
+}
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 18px 7%;
+    background-color: var(--bg-white);
+    border-bottom: 1px solid var(--border-color);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+.logo-title {
+    font-size: 1.45rem;
+    font-weight: 800;
+    color: var(--text-black);
+}
+.logo-title span {
+    color: var(--gold-primary);
+}
+nav ul {
+    display: flex;
+    list-style: none;
+    gap: 24px;
+    flex-wrap: wrap;
+}
+nav a {
+    text-decoration: none;
+    color: var(--text-black);
+    font-weight: 500;
+    font-size: 0.92rem;
+    transition: color 0.25s ease;
+}
+nav a:hover, nav a.active {
+    color: var(--gold-dark);
+    font-weight: 700;
+}
+.btn-contact {
+    padding: 8px 20px;
+    border: 1.5px solid var(--gold-primary);
+    color: var(--text-black);
+    border-radius: 6px;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.88rem;
+    transition: all 0.25s ease;
+}
+.btn-contact:hover {
+    background-color: var(--gold-primary);
+    color: var(--bg-white);
+}
+.breadcrumb {
+    padding: 12px 7%;
+    background-color: var(--bg-offwhite);
+    border-bottom: 1px solid var(--border-color);
+    font-size: 0.85rem;
+    color: var(--text-gray);
+}
+.breadcrumb a {
+    color: var(--gold-dark);
+    text-decoration: none;
+}
+.hero {
+    text-align: center;
+    padding: 65px 7% 50px;
+    background: radial-gradient(circle at top, var(--bg-offwhite) 0%, var(--bg-white) 72%);
+}
+.hero-badge {
+    display: inline-block;
+    padding: 5px 16px;
+    background-color: var(--gold-light);
+    color: var(--gold-dark);
+    border-radius: 50px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    margin-bottom: 14px;
+}
+.hero h1 {
+    font-size: 2.35rem;
+    font-weight: 900;
+    color: var(--text-black);
+    margin-bottom: 10px;
+}
+.hero .slogan {
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: var(--gold-primary);
+    margin-bottom: 16px;
+}
+.hero p {
+    max-width: 720px;
+    margin: 0 auto 24px;
+    color: var(--text-gray);
+    font-size: 1rem;
+}
+.badges-row {
+    display: flex;
+    justify-content: center;
+    gap: 14px;
+    flex-wrap: wrap;
+}
+.info-pill {
+    background-color: var(--bg-white);
+    border: 1px solid var(--gold-light);
+    color: var(--text-black);
+    padding: 8px 16px;
+    border-radius: 8px;
+    font-size: 0.88rem;
+    font-weight: 600;
+}
+.section {
+    padding: 55px 7%;
+}
+.section-alt {
+    background-color: var(--bg-offwhite);
+    border-top: 1px solid var(--border-color);
+    border-bottom: 1px solid var(--border-color);
+}
+.section-title {
+    text-align: center;
+    font-size: 1.75rem;
+    font-weight: 800;
+    margin-bottom: 10px;
+    color: var(--text-black);
+}
+.section-subtitle {
+    text-align: center;
+    color: var(--text-gray);
+    font-size: 0.95rem;
+    margin-bottom: 36px;
+}
+.cards-grid-3 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 26px;
+}
+.cards-grid-2 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+    gap: 28px;
+}
+.card {
+    background-color: var(--bg-white);
+    border: 1px solid var(--border-color);
+    border-radius: 14px;
+    padding: 28px;
+    transition: all 0.3s ease;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+.card:hover {
+    border-color: var(--gold-primary);
+    box-shadow: 0 14px 30px rgba(0, 0, 0, 0.05);
+    transform: translateY(-4px);
+}
+.card h3 {
+    font-size: 1.25rem;
+    font-weight: 800;
+    margin-bottom: 10px;
+    color: var(--text-black);
+}
+.card p {
+    color: var(--text-gray);
+    font-size: 0.92rem;
+    margin-bottom: 16px;
+}
+.bullet-list {
+    list-style: none;
+    margin-bottom: 18px;
+}
+.bullet-list li {
+    position: relative;
+    padding-right: 18px;
+    margin-bottom: 8px;
+    font-size: 0.9rem;
+    color: var(--text-black);
+}
+.bullet-list li::before {
+    content: "✦";
+    position: absolute;
+    right: 0;
+    color: var(--gold-primary);
+    font-weight: bold;
+}
+.price-tag {
+    display: inline-block;
+    background-color: var(--gold-light);
+    color: var(--gold-dark);
+    font-weight: 700;
+    font-size: 0.9rem;
+    padding: 6px 14px;
+    border-radius: 8px;
+    margin-bottom: 16px;
+}
+.btn-gold {
+    display: inline-block;
+    text-align: center;
+    background-color: var(--gold-primary);
+    color: #ffffff;
+    text-decoration: none;
+    padding: 11px 22px;
+    border-radius: 8px;
+    font-weight: 700;
+    font-size: 0.92rem;
+    border: none;
+    cursor: pointer;
+    transition: background-color 0.25s ease;
+}
+.btn-gold:hover {
+    background-color: var(--gold-dark);
+}
+.btn-outline {
+    display: inline-block;
+    text-align: center;
+    background-color: transparent;
+    color: var(--text-black);
+    border: 1.5px solid var(--gold-primary);
+    text-decoration: none;
+    padding: 10px 20px;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 0.9rem;
+}
+.form-box {
+    max-width: 720px;
+    margin: 0 auto;
+    background-color: var(--bg-white);
+    border: 1px solid var(--gold-primary);
+    border-radius: 16px;
+    padding: 36px;
+}
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 16px;
+    margin-bottom: 16px;
+}
+.form-control {
+    width: 100%;
+    padding: 12px 14px;
+    border: 1px solid #dcdcdc;
+    border-radius: 8px;
+    font-size: 0.92rem;
+    background-color: #fcfcfc;
+}
+.form-control:focus {
+    outline: none;
+    border-color: var(--gold-primary);
+}
+footer {
+    background-color: var(--bg-offwhite);
+    border-top: 1px solid var(--border-color);
+    padding: 36px 7%;
+    text-align: center;
+}
+.footer-slogan {
+    color: var(--gold-dark);
+    font-weight: 700;
+    font-size: 1.05rem;
+    margin-bottom: 8px;
+}
+.footer-copy {
+    color: var(--text-gray);
+    font-size: 0.85rem;
+}
+@media (max-width: 768px) {
+    header { flex-direction: column; gap: 12px; }
+    .hero h1 { font-size: 1.75rem; }
+}
+
+/* انیمیشن اسلو و سینمایی برای جابه‌جایی بین تب‌ها و صفحات */
+@view-transition {
+    navigation: auto;
+}
+
+body {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1),
+                transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+body.page-loaded {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+body.page-leaving {
+    opacity: 0;
+    transform: translateY(-16px);
+    transition: opacity 0.6s cubic-bezier(0.4, 0, 0.2, 1),
+                transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* افکت خط زیرین نرم روی تب‌های منو */
+nav ul li a {
+    position: relative;
+    padding-bottom: 6px;
+    transition: color 0.45s ease;
+}
+
+nav ul li a::after {
+    content: "";
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    width: 0;
+    height: 2.5px;
+    background-color: var(--gold-primary);
+    border-radius: 2px;
+    transition: width 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+nav ul li a:hover::after,
+nav ul li a.active::after {
+    width: 100%;
+}
+
+/* استایل تصاویر داخل کارت‌ها و بخش Hero */
+.hero-visual {
+    max-width: 980px;
+    margin: 32px auto 0;
+    border-radius: 18px;
+    overflow: hidden;
+    box-shadow: 0 20px 48px rgba(0, 0, 0, 0.09);
+    border: 1px solid var(--border-color);
+    background-color: var(--gold-light);
+}
+
+.hero-visual img {
+    width: 100%;
+    height: 390px;
+    object-fit: cover;
+    display: block;
+    transition: transform 1.2s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.hero-visual:hover img {
+    transform: scale(1.03);
+}
+
+.card-img-wrap {
+    width: 100%;
+    height: 225px;
+    border-radius: 11px;
+    overflow: hidden;
+    margin-bottom: 18px;
+    background-color: var(--gold-light);
+    border: 1px solid var(--border-color);
+}
+
+.card-img-wrap img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.95s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.card:hover .card-img-wrap img {
+    transform: scale(1.06);
+}
+
+@media (max-width: 768px) {
+    .hero-visual img { height: 240px; }
+    .card-img-wrap { height: 195px; }
+}
+
+
+/* دکمه تغییر تم (حالت شب و روز) */
+.header-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.theme-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    padding: 7px 14px;
+    border-radius: 50px;
+    border: 1.5px solid var(--gold-primary);
+    background-color: var(--gold-light);
+    color: var(--text-black);
+    font-size: 0.85rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.theme-toggle:hover {
+    background-color: var(--gold-primary);
+    color: #ffffff;
+    transform: translateY(-1px);
+    box-shadow: 0 6px 16px rgba(197, 157, 95, 0.25);
+}
+
+.theme-toggle .theme-icon {
+    font-size: 1rem;
+    line-height: 1;
+    transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.theme-toggle:hover .theme-icon {
+    transform: rotate(25deg);
+}
+
+/* پالت اختصاصی دارک مود گرم و لوکس (تناژ قهوه‌ای-ذغالی گرم + طلایی شامپاینی، بدون سیاه مطلق) */
+html[data-theme="dark"] {
+    --bg-white: #1b1815;
+    --bg-offwhite: #231f1b;
+    --text-black: #f5efe6;
+    --text-gray: #c8beae;
+    --gold-primary: #d4af72;
+    --gold-dark: #e6c68a;
+    --gold-light: rgba(212, 175, 114, 0.14);
+    --border-color: #352f29;
+}
+
+/* انتقال نرم رنگ‌ها هنگام تغییر حالت شب و روز */
+header, .breadcrumb, .hero, .section, .section-alt, .card, .form-box, .form-control, footer, .info-pill, .price-tag, .btn-contact, .btn-outline {
+    transition: background-color 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+                color 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+                border-color 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+                box-shadow 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+html[data-theme="dark"] header {
+    background-color: rgba(27, 24, 21, 0.94);
+    backdrop-filter: blur(10px);
+}
+
+html[data-theme="dark"] .hero {
+    background: radial-gradient(circle at top, #29241f 0%, #1b1815 74%);
+}
+
+html[data-theme="dark"] .card,
+html[data-theme="dark"] .form-box {
+    background-color: #221e1a;
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.25);
+}
+
+html[data-theme="dark"] .card:hover {
+    background-color: #27221d;
+    border-color: var(--gold-primary);
+    box-shadow: 0 16px 36px rgba(212, 175, 114, 0.12);
+}
+
+html[data-theme="dark"] .form-control {
+    background-color: #191613;
+    border-color: #3d362e;
+    color: #f5efe6;
+}
+
+html[data-theme="dark"] .form-control::placeholder {
+    color: #9e9485;
+}
+
+html[data-theme="dark"] .form-control:focus {
+    border-color: var(--gold-primary);
+    background-color: #1f1b18;
+}
+
+html[data-theme="dark"] .info-pill {
+    background-color: #241f1b;
+    border-color: rgba(212, 175, 114, 0.28);
+}
+
+html[data-theme="dark"] .btn-gold {
+    background-color: #c59d5f;
+    color: #181512;
+}
+
+html[data-theme="dark"] .btn-gold:hover {
+    background-color: #d8b274;
+    color: #14110f;
+}
+
+html[data-theme="dark"] .hero-visual {
+    box-shadow: 0 22px 50px rgba(0, 0, 0, 0.45);
+}
+
+
+.page-block { scroll-margin-top: 96px; }
+</style>
+</head>
+<body>
+    <header>
+        <div class="logo-title">آموزشگاه <span>نقش و نمک</span></div>
+        <nav>
+            <ul>
+                <li><a href="#home" class="active">صفحه اصلی</a></li>
+                <li><a href="#pooshak">پوشاک</a></li>
+                <li><a href="#sanaye-ghazaei">صنایع غذایی</a></li>
+                <li><a href="#sanaye-dasti">صنایع دستی</a></li>
+            </ul>
+        </nav>
+        <div class="header-actions">
+            <button type="button" id="theme-toggle-btn" class="theme-toggle" aria-label="تغییر حالت شب و روز">
+                <span class="theme-icon">🌙</span>
+                <span class="theme-text">حالت شب</span>
+            </button>
+            <a href="#consult-form" class="btn-contact">مشاوره و ثبت‌نام</a>
+        </div>
+    </header>
+
+<div class="page-block" id="home">
+
+    
+    
+    <section class="hero">
+        <span class="hero-badge">مرکز تخصصی آموزش مهارت‌های هنری و کاربردی</span>
+        <h1>آموزشگاه فنی و حرفه‌ای نقش و نمک</h1>
+        <div class="slogan">« نقشی بر تن، نمکی بر جان »</div>
+        <p>آموزش تخصصی و کاربردی در سه دپارتمان پوشاک، صنایع غذایی و صنایع دستی همراه با کارگاه عملی، پشتیبانی هنرجویان و مسیر ورود به بازار کار.</p>
+    
+        <div class="hero-visual">
+            <img src="atelier.jpg" alt="آموزشگاه فنی و حرفه‌ای نقش و نمک" loading="eager">
+        </div>
+    </section>
+    <section class="section">
+        <h2 class="section-title">دپارتمان‌های آموزشی</h2>
+        <p class="section-subtitle">روی هر بخش کلیک کنید تا وارد صفحه اختصاصی همان دپارتمان شوید</p>
+        <div class="cards-grid-3">
+            <div class="card">
+                <div>
+                    <div class="card-img-wrap"><img src="nazok-doozi.jpeg" alt="دپارتمان پوشاک" loading="lazy"></div>
+                    <h3>دپارتمان پوشاک</h3>
+                    <p>دوره‌های نازک‌دوزی، ضخیم‌دوزی، شلواردوزی، شومیز و پیراهن صنعتی، دوره خصوصی لباس مجلسی و ورکشاپ یقه‌های ابداعی.</p>
+                    <ul class="bullet-list">
+                        <li>دوره‌های ۶ تا ۸ ماهه، ۲ جلسه ۳ ساعته در هفته با پرداخت اقساطی</li>
+                        <li>ورکشاپ ۲ روزه یقه‌های ابداعی</li>
+                    </ul>
+                </div>
+                <a href="#pooshak" class="btn-gold">ورود به بخش پوشاک ←</a>
+            </div>
+            <div class="card">
+                <div>
+                    <div class="card-img-wrap"><img src="finger-food.jpg" alt="دپارتمان صنایع غذایی" loading="lazy"></div>
+                    <h3>دپارتمان صنایع غذایی</h3>
+                    <p>دوره جامع فینگرفود از مقدماتی تا پیشرفته، دوره مقدماتی سوسیس و کالباس و ورکشاپ‌های فینگرفود و سینی مزه.</p>
+                    <ul class="bullet-list">
+                        <li>بیش از ۲۰ مدل فینگرفود و سس + ۳ مدل دسر</li>
+                        <li>بیش از ۱۲ مدل سوسیس و کالباس خانگی</li>
+                    </ul>
+                </div>
+                <a href="#sanaye-ghazaei" class="btn-gold">ورود به بخش صنایع غذایی ←</a>
+            </div>
+            <div class="card">
+                <div>
+                    <div class="card-img-wrap"><img src="persian-embroidery.jpg" alt="دپارتمان صنایع دستی" loading="lazy"></div>
+                    <h3>دپارتمان صنایع دستی</h3>
+                    <p>دوره‌های آموزشی طراحی و نقاشی روی پارچه و گلدوزی سه‌بعدی (برزیلی) با رویکرد علمی، عملی و کاربردی.</p>
+                    <ul class="bullet-list">
+                        <li>دوره جامع طراحی و نقاشی روی پارچه</li>
+                        <li>دوره گلدوزی سه‌بعدی (برزیلی)</li>
+                    </ul>
+                </div>
+                <a href="#sanaye-dasti" class="btn-gold">ورود به بخش صنایع دستی ←</a>
+            </div>
+        </div>
+    </section>
+
+    
+</div>
+
+<div class="page-block" id="pooshak">
+
+    <div class="breadcrumb"><a href="#home">صفحه اصلی</a> / پوشاک</div>
+    
+    <section class="hero">
+        <span class="hero-badge">دپارتمان پوشاک</span>
+        <h1>دوره‌ها و ورکشاپ‌های پوشاک</h1>
+        <div class="slogan">« نقشی بر تن، نمکی بر جان »</div>
+        <p>دوره‌های ۶ تا ۸ ماهه (۲ جلسه ۳ ساعته در هفته به صورت اقساطی) و ورکشاپ تخصصی ۲ روزه یقه‌های ابداعی.</p>
+        <div class="badges-row">
+            <div class="info-pill">مدت دوره‌ها: ۶ تا ۸ ماه</div>
+            <div class="info-pill">۲ جلسه ۳ ساعته در هفته</div>
+            <div class="info-pill">پرداخت اقساطی</div>
+        </div>
+    
+        <div class="hero-visual">
+            <img src="sewing-workshop.jpg" alt="دپارتمان پوشاک آموزشگاه نقش و نمک" loading="eager">
+        </div>
+    </section>
+    <section class="section">
+        <h2 class="section-title">دوره‌های آموزشی پوشاک</h2>
+        <p class="section-subtitle">برای مشاهده سرفصل‌ها و توضیحات کامل هر دوره وارد صفحه اختصاصی آن شوید</p>
+        <div class="cards-grid-3">
+            <div class="card">
+                <div>
+                    <div class="card-img-wrap"><img src="nazok-doozi.jpeg" alt="دوره نازک‌دوزی" loading="lazy"></div>
+                    <h3>نازک‌دوزی</h3>
+                    <p>انواع دامن (تنگ، فن، کلوش و نیم‌کلوش، ترک‌ها)، انواع آستین، انواع شلوار، یقه‌ها و کیمینو و رگلان.</p>
+                </div>
+                <a href="#nazok-doozi" class="btn-gold">ورود به صفحه نازک‌دوزی ←</a>
+            </div>
+            <div class="card">
+                <div>
+                    <div class="card-img-wrap"><img src="zokhim-doozi.jpg" alt="دوره ضخیم‌دوزی" loading="lazy"></div>
+                    <h3>ضخیم‌دوزی</h3>
+                    <p>دامن چاکدار با آستر، جلیقه، مدل پالتو بدون درز پهلو، آسترکشی پالتو و انواع جیب، یقه فانتزی، شنل، بارونی و هودی.</p>
+                </div>
+                <a href="#zokhim-doozi" class="btn-gold">ورود به صفحه ضخیم‌دوزی ←</a>
+            </div>
+            <div class="card">
+                <div>
+                    <div class="card-img-wrap"><img src="shalvar-doozi.jpg" alt="دوره تخصصی شلواردوزی" loading="lazy"></div>
+                    <h3>شلواردوزی</h3>
+                    <p>دوره تخصصی ۳ ماهه (۲۴ جلسه، هفته‌ای ۲ جلسه ۳ ساعته روزهای فرد) شامل پیلی‌دار، دمپاگشاد، کارگو، مام‌فیت، بارداری و کمری/نقاب.</p>
+                    <div class="price-tag">شهریه اصلی: ۱۵ میلیون تومان (۲۵٪ تخفیف ویژه)</div>
+                </div>
+                <a href="#shalvar-doozi" class="btn-gold">ورود به صفحه شلواردوزی ←</a>
+            </div>
+            <div class="card">
+                <div>
+                    <div class="card-img-wrap"><img src="atelier.jpg" alt="شومیز و پیراهن صنعتی" loading="lazy"></div>
+                    <h3>شومیز و پیراهن صنعتی مردانه و زنانه</h3>
+                    <p>دوره ۴ ماهه (۳۲ جلسه، هفته‌ای ۲ جلسه ۳ ساعته روزهای فرد) شامل الگوی پایه، مدل‌سازی انواع پیراهن، هودی و سویشرت کلاه‌دار، جیب، قاپک و آستین.</p>
+                    <div class="price-tag">شهریه با تخفیف ۲۵٪: ۲۶ میلیون و ۲۵۰ هزار تومان</div>
+                </div>
+                <a href="#shomiz-sanati" class="btn-gold">ورود به صفحه شومیز صنعتی ←</a>
+            </div>
+            <div class="card">
+                <div>
+                    <div class="card-img-wrap"><img src="lebas-majlesi.jpg" alt="دوره خصوصی لباس مجلسی" loading="lazy"></div>
+                    <h3>لباس مجلسی (خصوصی)</h3>
+                    <p>برگزاری به‌صورت خصوصی با انتخاب مدل توافقی متناسب با سطح و هدف هنرجو و رزرو جلسه مشاوره اختصاصی.</p>
+                </div>
+                <a href="#lebas-majlesi" class="btn-gold">ورود به صفحه لباس مجلسی ←</a>
+            </div>
+        </div>
+    </section>
+    <section class="section section-alt">
+        <h2 class="section-title">ورکشاپ تخصصی پوشاک</h2>
+        <p class="section-subtitle">ورکشاپ یقه‌های ابداعی در دو روز سه ساعته</p>
+        <div class="card" style="max-width: 820px; margin: 0 auto;">
+            <div>
+                <div class="card-img-wrap"><img src="fabric-art.jpg" alt="ورکشاپ یقه‌های ابداعی" loading="lazy"></div>
+                    <h3>ورکشاپ یقه‌های ابداعی (۲ روز ۳ ساعته)</h3>
+                <p>برگزاری در دو روز سه ساعته با همراهی کامل آموزشگاه در تامین متریال روز اول و تمرکز بر تزیین یقه در روز دوم.</p>
+                <ul class="bullet-list">
+                    <li><strong>روز اول:</strong> طراحی و دوخت (تمام متریال با آموزشگاه است).</li>
+                    <li><strong>روز دوم:</strong> تزیین یقه و تکمیل جزئیات.</li>
+                </ul>
+            </div>
+            <a href="#consult-form" class="btn-gold">ثبت‌نام در ورکشاپ یقه‌های ابداعی ←</a>
+        </div>
+    </section>
+
+    
+</div>
+
+<div class="page-block" id="nazok-doozi">
+
+    <div class="breadcrumb"><a href="#home">صفحه اصلی</a> / <a href="#pooshak">پوشاک</a> / نازک‌دوزی</div>
+    
+    <section class="hero">
+        <span class="hero-badge">دپارتمان پوشاک • دوره نازک‌دوزی</span>
+        <h1>دوره نازک‌دوزی</h1>
+        <div class="slogan">« نقشی بر تن، نمکی بر جان »</div>
+        <p>آموزش جامع نازک‌دوزی با بازه ۶ تا ۸ ماه، ۲ جلسه ۳ ساعته در هفته و امکان پرداخت اقساطی.</p>
+    
+        <div class="hero-visual">
+            <img src="nazok-doozi.jpeg" alt="دوره نازک‌دوزی" loading="eager">
+        </div>
+    </section>
+    <section class="section">
+        <h2 class="section-title">سرفصل‌ها و آیتم‌های آموزشی نازک‌دوزی</h2>
+        <p class="section-subtitle">جزئیات کامل بخش‌های آموزشی این دوره</p>
+        <div class="cards-grid-3">
+            <div class="card">
+                <h3>انواع دامن</h3>
+                <ul class="bullet-list">
+                    <li>دامن تنگ</li>
+                    <li>دامن فن (فون)</li>
+                    <li>دامن کلوش و نیم‌کلوش</li>
+                    <li>دامن ترک‌ها</li>
+                </ul>
+            </div>
+            <div class="card">
+                <h3>انواع آستین</h3>
+                <ul class="bullet-list">
+                    <li>آستین چین‌دار</li>
+                    <li>انواع مچی</li>
+                    <li>آستین لاله</li>
+                </ul>
+            </div>
+            <div class="card">
+                <h3>انواع شلوار</h3>
+                <p>آموزش الگوسازی و دوخت انواع شلوار متناسب با سرفصل نازک‌دوزی و اصول اندامی.</p>
+            </div>
+            <div class="card">
+                <h3>یقه‌های تخت</h3>
+                <ul class="bullet-list">
+                    <li>یقه گرد</li>
+                    <li>یقه قایقی</li>
+                    <li>یقه خشت</li>
+                </ul>
+            </div>
+            <div class="card">
+                <h3>یقه‌های پایه‌دار</h3>
+                <ul class="bullet-list">
+                    <li>یقه ب ب (B.B)</li>
+                    <li>یقه شکاری</li>
+                    <li>یقه ایستاده</li>
+                    <li>یقه انگلیسی</li>
+                </ul>
+            </div>
+            <div class="card">
+                <h3>کیمینو و رگلان</h3>
+                <p>الگوسازی و اجرای اصولی آستین‌های کیمینو و رگلان با تسلط بر فرم و دوخت.</p>
+            </div>
+        </div>
+    </section>
+
+    
+</div>
+
+<div class="page-block" id="zokhim-doozi">
+
+    <div class="breadcrumb"><a href="#home">صفحه اصلی</a> / <a href="#pooshak">پوشاک</a> / ضخیم‌دوزی</div>
+    
+    <section class="hero">
+        <span class="hero-badge">دپارتمان پوشاک • دوره ضخیم‌دوزی</span>
+        <h1>دوره ضخیم‌دوزی</h1>
+        <div class="slogan">« نقشی بر تن، نمکی بر جان »</div>
+        <p>آموزش تخصصی ضخیم‌دوزی (۶ تا ۸ ماه، ۲ جلسه ۳ ساعته در هفته، پرداخت اقساطی) ویژه پوشاک پاییزه و زمستانه.</p>
+    
+        <div class="hero-visual">
+            <img src="zokhim-doozi.jpg" alt="دوره ضخیم‌دوزی" loading="eager">
+        </div>
+    </section>
+    <section class="section">
+        <h2 class="section-title">سرفصل‌های آموزشی ضخیم‌دوزی</h2>
+        <p class="section-subtitle">آیتم‌ها و تکنیک‌های اصلی این دوره</p>
+        <div class="cards-grid-3">
+            <div class="card"><h3>دامن چاکدار با آستر</h3><p>طراحی، برش و دوخت دامن چاکدار همراه با آسترکشی تمیز و اصولی.</p></div>
+            <div class="card"><h3>جلیقه</h3><p>الگوسازی و دوخت جلیقه با ایستایی و تمیزی دوخت حرفه‌ای.</p></div>
+            <div class="card"><h3>مدل پالتو بدون درز پهلو</h3><p>آموزش تکنیک مدل پالتو بدون درز پهلو و فرم‌دهی استاندارد.</p></div>
+            <div class="card"><h3>آسترکشی پالتو و انواع جیب</h3><p>اصول آسترکشی پالتو و اجرای انواع جیب متناسب با ضخیم‌دوزی.</p></div>
+            <div class="card">
+                <h3>یقه فانتزی</h3>
+                <ul class="bullet-list">
+                    <li>یقه انگلیسی جدا</li>
+                    <li>یقه بلیزر</li>
+                    <li>یقه آرشال</li>
+                    <li>یقه شکاری سرخود و پایه‌دار</li>
+                    <li>یقه دوتیکه</li>
+                </ul>
+            </div>
+            <div class="card"><h3>انواع شنل، بارونی و هودی</h3><p>آموزش دوخت انواع شنل، بارونی و هودی با متریال ضخیم و زمستانه.</p></div>
+        </div>
+    </section>
+
+    
+</div>
+
+<div class="page-block" id="shalvar-doozi">
+
+    <div class="breadcrumb"><a href="#home">صفحه اصلی</a> / <a href="#pooshak">پوشاک</a> / شلواردوزی</div>
+    
+    <section class="hero">
+        <span class="hero-badge">دپارتمان پوشاک • دوره تخصصی</span>
+        <h1>دوره تخصصی شلواردوزی</h1>
+        <div class="slogan">« نقشی بر تن، نمکی بر جان »</div>
+        <p>اگر دوست داری دوخت انواع شلوار رو به‌صورت اصولی و حرفه‌ای یاد بگیری، این دوره مناسب شماست. آموزش فراتر از سرفصل‌های سازمان فنی‌وحرفه‌ای با رویکرد تخصصی و مهارت‌محور.</p>
+        <div class="badges-row">
+            <div class="info-pill">مدت دوره: ۳ ماه</div>
+            <div class="info-pill">۲۴ جلسه • هفته‌ای ۲ جلسه (هر جلسه ۳ ساعت)</div>
+            <div class="info-pill">روزهای فرد</div>
+        </div>
+    
+        <div class="hero-visual">
+            <img src="shalvar-doozi.jpg" alt="دوره تخصصی شلواردوزی" loading="eager">
+        </div>
+    </section>
+    <section class="section">
+        <h2 class="section-title">سرفصل‌های آموزشی شلواردوزی</h2>
+        <div class="cards-grid-2">
+            <div class="card">
+                <h3>سرفصل‌های فنی و مدل‌سازی</h3>
+                <ul class="bullet-list">
+                    <li>اندازه‌گیری و رسم الگو</li>
+                    <li>شناخت و رفع ایرادات اندامی</li>
+                    <li>آموزش انواع جیب</li>
+                    <li>دوخت انواع شلوار: پیلی‌دار، دمپاگشاد، کارگو، پاکتی، مام‌فیت، بارداری و …</li>
+                    <li>مدل‌سازی نقاب شلوار و انواع کمری</li>
+                    <li>آموزش شلوارهای کمرکش و راحتی</li>
+                </ul>
+            </div>
+            <div class="card">
+                <h3>شرایط، مدرک و شهریه</h3>
+                <ul class="bullet-list">
+                    <li>همراه با آمادگی و معرفی برای آزمون فنی‌وحرفه‌ای</li>
+                    <li>امکان پرداخت مرحله‌ای و اقساطی</li>
+                </ul>
+                <div class="price-tag">شهریه اصلی: ۱۵ میلیون تومان — با اعمال ۲۵٪ تخفیف ویژه ثبت‌نام</div>
+                <a href="#consult-form" class="btn-gold">ثبت‌نام و دریافت اطلاعات بیشتر</a>
+            </div>
+        </div>
+    </section>
+
+    
+</div>
+
+<div class="page-block" id="shomiz-sanati">
+
+    <div class="breadcrumb"><a href="#home">صفحه اصلی</a> / <a href="#pooshak">پوشاک</a> / شومیز صنعتی</div>
+    
+    <section class="hero">
+        <span class="hero-badge">دپارتمان پوشاک • دوره تخصصی</span>
+        <h1>ورکشاپ تخصصی الگوسازی و دوخت شومیز و پیراهن صنعتی</h1>
+        <div class="slogan">« نقشی بر تن، نمکی بر جان »</div>
+        <p>دوره‌ای تخصصی با هدف آموزش اصولی الگوسازی، مدل‌سازی و اجرای انواع شومیز و پیراهن زنانه و مردانه، با رویکرد صنعتی و کاربردی.</p>
+        <div class="badges-row">
+            <div class="info-pill">مدت دوره: ۴ ماه</div>
+            <div class="info-pill">۳۲ جلسه • هفته‌ای ۲ جلسه (هر جلسه ۳ ساعت)</div>
+            <div class="info-pill">روزهای فرد</div>
+        </div>
+    
+        <div class="hero-visual">
+            <img src="sewing-workshop.jpg" alt="الگوسازی و دوخت شومیز و پیراهن صنعتی" loading="eager">
+        </div>
+    </section>
+    <section class="section">
+        <h2 class="section-title">سرفصل‌ها و دستاورد دوره</h2>
+        <div class="cards-grid-2">
+            <div class="card">
+                <h3>سرفصل‌های آموزشی</h3>
+                <ul class="bullet-list">
+                    <li>آموزش الگوی پایه</li>
+                    <li>الگوسازی و مدل‌سازی انواع پیراهن (هاوایی، کمرکرستی، یقه ایستاده و فرم‌های متنوع)</li>
+                    <li>آستین افتاده و فرم‌های متنوع آستین</li>
+                    <li>طراحی و دوخت انواع جیب، قاپک و برش</li>
+                    <li>تبدیل الگو به هودی‌ها و سویشرت‌های کلاه‌دار و مدل‌های متنوع</li>
+                </ul>
+            </div>
+            <div class="card">
+                <h3>دستاورد و شهریه</h3>
+                <p><strong>دستاورد دوره:</strong> توانایی سایزبندی، شخصی‌دوزی و آماده‌سازی محصولات برای تولید و عرضه به بازار پوشاک.</p>
+                <ul class="bullet-list">
+                    <li>شهریه اصلی: ۳۵ میلیون تومان</li>
+                    <li>۲۵٪ تخفیف ویژه</li>
+                    <li>امکان پرداخت مرحله‌ای شهریه</li>
+                </ul>
+                <div class="price-tag">شهریه با تخفیف: ۲۶ میلیون و ۲۵۰ هزار تومان</div>
+                <a href="#consult-form" class="btn-gold">ثبت‌نام و دریافت اطلاعات بیشتر</a>
+            </div>
+        </div>
+    </section>
+
+    
+</div>
+
+<div class="page-block" id="lebas-majlesi">
+
+    <div class="breadcrumb"><a href="#home">صفحه اصلی</a> / <a href="#pooshak">پوشاک</a> / لباس مجلسی</div>
+    
+    <section class="hero">
+        <span class="hero-badge">دپارتمان پوشاک • برگزاری خصوصی</span>
+        <h1>دوره خصوصی لباس مجلسی</h1>
+        <div class="slogan">« نقشی بر تن، نمکی بر جان »</div>
+        <p>این دوره به‌صورت خصوصی برگزار می‌شود و انتخاب مدل‌ها کاملاً توافقی و متناسب با نیاز و سطح هنرجو است.</p>
+        <div class="badges-row">
+            <div class="info-pill">برگزاری به‌صورت خصوصی</div>
+            <div class="info-pill">انتخاب مدل توافقی</div>
+        </div>
+    
+        <div class="hero-visual">
+            <img src="lebas-majlesi.jpg" alt="دوره خصوصی لباس مجلسی" loading="eager">
+        </div>
+    </section>
+    <section class="section">
+        <h2 class="section-title">نحوه برگزاری و رزرو جلسه مشاوره</h2>
+        <p class="section-subtitle">در جلسه مشاوره، مدل‌ها، سطح مهارت و برنامه برگزاری به صورت توافقی نهایی می‌شوند</p>
+        <div class="cards-grid-2">
+            <div class="card">
+                <h3>ویژگی‌های برگزاری خصوصی</h3>
+                <ul class="bullet-list">
+                    <li>تمرکز کامل روی هدف و سطح هنرجو</li>
+                    <li>توافق مستقیم بر سر انتخاب مدل‌ها و جزئیات اجرایی</li>
+                    <li>هماهنگی منعطف جهت شروع دوره پس از جلسه مشاوره</li>
+                </ul>
+            </div>
+            <div class="card">
+                <h3>درخواست مشاوره اختصاصی</h3>
+                <p>برای هماهنگی جلسه مشاوره و تعیین مدل توافقی لباس مجلسی، از فرم زیر درخواست خود را ثبت کنید.</p>
+                <a href="#consult-form" class="btn-gold">رزرو جلسه مشاوره خصوصی</a>
+            </div>
+        </div>
+    </section>
+
+    
+</div>
+
+<div class="page-block" id="sanaye-ghazaei">
+
+    <div class="breadcrumb"><a href="#home">صفحه اصلی</a> / صنایع غذایی</div>
+    
+    <section class="hero">
+        <span class="hero-badge">دپارتمان صنایع غذایی</span>
+        <h1>دوره‌ها و ورکشاپ‌های صنایع غذایی</h1>
+        <div class="slogan">« نقشی بر تن، نمکی بر جان »</div>
+        <p>آموزش علمی و عملی فینگرفود، سینی مزه و فرآورده‌های پروتئینی (سوسیس و کالباس) با رسپی‌های استاندارد، جزوه جامع و پشتیبانی هنرجویان.</p>
+    
+        <div class="hero-visual">
+            <img src="finger-food.jpg" alt="دپارتمان صنایع غذایی" loading="eager">
+        </div>
+    </section>
+    <section class="section">
+        <h2 class="section-title">دوره‌های آموزشی</h2>
+        <p class="section-subtitle">دوره‌های تخصصی فینگرفود و سوسیس و کالباس با ظرفیت محدود ۸ نفر</p>
+        <div class="cards-grid-2">
+            <div class="card">
+                <div>
+                    <div class="card-img-wrap"><img src="canapes.jpg" alt="دوره جامع فینگرفود" loading="lazy"></div>
+                    <h3>دوره جامع آموزش فینگر فود از مقدماتی تا پیشرفته</h3>
+                    <p>آموزش کاملاً علمی از شناخت مواد اولیه، نان‌ها، سس‌ها و بیس‌های تخصصی تا تهیه انواع فینگر سرد و گرم و آیتم‌های VIP.</p>
+                    <ul class="bullet-list">
+                        <li>طراحی منو، دیزاین، قیمت‌گذاری، بسته‌بندی و اصول راه‌اندازی کسب‌وکار فینگرفود</li>
+                        <li>آموزش بیش از ۲۰ مدل فینگر فود و سس و ۳ مدل دسر</li>
+                        <li>رسپی‌های استاندارد و کاربردی همراه با جزوه جامع و پشتیبانی</li>
+                        <li>حداکثر ظرفیت دوره ۸ نفر</li>
+                    </ul>
+                </div>
+                <a href="#workshops-food" class="btn-gold">مشاهده جزئیات و ثبت‌نام ←</a>
+            </div>
+            <div class="card">
+                <div>
+                    <div class="card-img-wrap"><img src="salami.jpg" alt="دوره سوسیس و کالباس" loading="lazy"></div>
+                    <h3>دوره مقدماتی آموزش سوسیس و کالباس</h3>
+                    <p>آموزش کاملاً علمی از شناخت مواد اولیه و تهیه انواع فرآورده‌های پروتئینی تا آمادگی برای ورود به بازار کار.</p>
+                    <ul class="bullet-list">
+                        <li>آموزش بیش از ۱۲ مدل سوسیس و کالباس</li>
+                        <li>رسپی‌های استاندارد و کاربردی</li>
+                        <li>همراه با جزوه جامع و پشتیبانی هنرجویان</li>
+                        <li>حداکثر ظرفیت دوره ۸ نفر</li>
+                    </ul>
+                    <div class="price-tag">هزینه دوره با احترام: ۱۲ میلیون تومان</div>
+                </div>
+                <a href="#consult-form" class="btn-gold">ثبت‌نام و مشاوره دوره سوسیس و کالباس ←</a>
+            </div>
+        </div>
+    </section>
+    <section class="section section-alt">
+        <h2 class="section-title">ورکشاپ‌ها</h2>
+        <p class="section-subtitle">ورکشاپ‌های تخصصی فینگرفود و سینی مزه — برای مشاهده آرشیو کامل ورکشاپ‌ها وارد صفحه اختصاصی شوید</p>
+        <div class="cards-grid-2">
+            <div class="card">
+                <div>
+                    <div class="card-img-wrap"><img src="charcuterie.jpg" alt="ورکشاپ فینگرفود و سینی مزه" loading="lazy"></div>
+                    <h3>ورکشاپ تخصصی فینگرفود و سینی مزه</h3>
+                    <p>آموزش کاربردی و عملی انواع فینگرفودهای سرد و گرم، آیتم‌های VIP و چیدمان حرفه‌ای سینی مزه با رسپی‌های استاندارد و جزوه جامع.</p>
+                    <ul class="bullet-list">
+                        <li>آشنایی با مواد اولیه، نان‌ها، بیس‌ها و سس‌های مکمل</li>
+                        <li>دیزاین، قیمت‌گذاری و اصول ارائه سینی مزه</li>
+                        <li>پشتیبانی هنرجویان و ظرفیت محدود ۸ نفر</li>
+                    </ul>
+                </div>
+                <a href="#workshops-food" class="btn-gold">مشاهده لیست کامل ورکشاپ‌ها ←</a>
+            </div>
+            <div class="card">
+                <div>
+                    <div class="card-img-wrap"><img src="food-archive.webp" alt="آرشیو ورکشاپ‌های صنایع غذایی" loading="lazy"></div>
+                    <h3>آرشیو جامع ورکشاپ‌های صنایع غذایی</h3>
+                    <p>با افزایش تعداد ورکشاپ‌ها، همه ورکشاپ‌ها در صفحه اختصاصی آرشیو دسته‌بندی و نمایش داده می‌شوند تا صفحه اصلی شلوغ نشود.</p>
+                    <ul class="bullet-list">
+                        <li>دسته‌بندی موضوعی فینگرفود، سینی مزه و فرآورده‌های گوشتی</li>
+                        <li>دسترسی سریع به جزئیات و ثبت‌نام هر ورکشاپ</li>
+                    </ul>
+                </div>
+                <a href="#workshops-food" class="btn-outline">رفتن به صفحه ورکشاپ‌ها ←</a>
+            </div>
+        </div>
+    </section>
+
+    
+</div>
+
+<div class="page-block" id="workshops-food">
+
+    <div class="breadcrumb"><a href="#home">صفحه اصلی</a> / <a href="#sanaye-ghazaei">صنایع غذایی</a> / ورکشاپ‌ها</div>
+    
+    <section class="hero">
+        <span class="hero-badge">آرشیو ورکشاپ‌های صنایع غذایی</span>
+        <h1>ورکشاپ‌های فینگرفود و سینی مزه</h1>
+        <div class="slogan">« نقشی بر تن، نمکی بر جان »</div>
+        <p>صفحه اختصاصی نمایش و دسته‌بندی ورکشاپ‌های صنایع غذایی آموزشگاه نقش و نمک (مناسب زمانی که تعداد ورکشاپ‌ها به موارد متعدد می‌رسد).</p>
+    
+        <div class="hero-visual">
+            <img src="charcuterie.jpg" alt="ورکشاپ‌های فینگرفود و سینی مزه" loading="eager">
+        </div>
+    </section>
+    <section class="section">
+        <h2 class="section-title">فهرست ورکشاپ‌های فعال</h2>
+        <p class="section-subtitle">همراه با رسپی‌های استاندارد، جزوه جامع و پشتیبانی</p>
+        <div class="cards-grid-3">
+            <div class="card">
+                <div>
+                    <div class="card-img-wrap"><img src="finger-food.jpg" alt="ورکشاپ تخصصی فینگرفود و سینی مزه" loading="lazy"></div>
+                    <h3>ورکشاپ تخصصی فینگرفود و سینی مزه</h3>
+                    <p>آموزش کامل فینگرفودهای سرد و گرم، آیتم‌های VIP و چیدمان سینی مزه از شناخت مواد اولیه تا دیزاین و قیمت‌گذاری.</p>
+                </div>
+                <a href="#consult-form" class="btn-gold">رزرو و ثبت‌نام</a>
+            </div>
+            <div class="card">
+                <div>
+                    <div class="card-img-wrap"><img src="charcuterie.jpg" alt="ورکشاپ سینی مزه مجلسی" loading="lazy"></div>
+                    <h3>ورکشاپ سینی مزه مجلسی و دیزاین</h3>
+                    <p>تمرکز بر ترکیب مزه‌ها، سس‌ها، بیس‌ها و چیدمان حرفه‌ای سینی مزه برای مهمانی‌ها و سفارش‌گیری.</p>
+                </div>
+                <a href="#consult-form" class="btn-gold">رزرو و ثبت‌نام</a>
+            </div>
+            <div class="card">
+                <div>
+                    <div class="card-img-wrap"><img src="canapes.jpg" alt="ورکشاپ فینگرفود سرد و گرم" loading="lazy"></div>
+                    <h3>ورکشاپ فینگرفود سرد، گرم و آیتم‌های VIP</h3>
+                    <p>آموزش عملی آیتم‌های منتخب، سس‌ها و دسرهای مکمل همراه با جزوه و پشتیبانی.</p>
+                </div>
+                <a href="#consult-form" class="btn-gold">رزرو و ثبت‌نام</a>
+            </div>
+        </div>
+    </section>
+
+    
+</div>
+
+<div class="page-block" id="sanaye-dasti">
+
+    <div class="breadcrumb"><a href="#home">صفحه اصلی</a> / صنایع دستی</div>
+    
+    <section class="hero">
+        <span class="hero-badge">دپارتمان صنایع دستی</span>
+        <h1>دوره‌های آموزشی صنایع دستی</h1>
+        <div class="slogan">« نقشی بر تن، نمکی بر جان »</div>
+        <p>درحال‌حاضر دپارتمان صنایع دستی شامل دوره‌های آموزشی گلدوزی سه‌بعدی (برزیلی) و طراحی و نقاشی روی پارچه است.</p>
+    
+        <div class="hero-visual">
+            <img src="persian-embroidery.jpg" alt="دپارتمان صنایع دستی" loading="eager">
+        </div>
+    </section>
+    <section class="section">
+        <h2 class="section-title">دوره‌های آموزشی فعال</h2>
+        <div class="cards-grid-2">
+            <div class="card">
+                <div>
+                    <div class="card-img-wrap"><img src="naghashi-parche.jpg" alt="دوره طراحی و نقاشی روی پارچه" loading="lazy"></div>
+                    <h3>دوره جامع طراحی و نقاشی روی پارچه</h3>
+                    <p>گروه شغلی صنایع دستی (دوخت‌های سنتی) • کد استاندارد: ۷۳/۱۸۴/۰۸۶/۰۵/۱۰۰۰/۱</p>
+                    <ul class="bullet-list">
+                        <li>آماده‌سازی، شناخت ابزار و متریال اولیه</li>
+                        <li>آشنایی با اصول رنگ (تعیین رنگ‌های اصلی، مکمل، سرد و گرم و ترکیب رنگ‌ها)</li>
+                        <li>روش‌های انتقال طرح روی پارچه و تکنیک‌های نقاشی برحسب نوع شست‌وشو و پذیرش</li>
+                        <li>اجرای عملی روی پارچه توسط هنرجو و ارائه مدرک (حداقل نمره عملی قبولی: ۷۰ از ۱۰۰)</li>
+                    </ul>
+                </div>
+                <a href="#naghashi-parche" class="btn-gold">ورود به صفحه دوره نقاشی روی پارچه ←</a>
+            </div>
+            <div class="card">
+                <div>
+                    <div class="card-img-wrap"><img src="goldoozi.jpg" alt="دوره گلدوزی سه‌بعدی برزیلی" loading="lazy"></div>
+                    <h3>دوره گلدوزی سه‌بعدی (برزیلی)</h3>
+                    <p>آموزش عملی و تخصصی گلدوزی سه‌بعدی (برزیلی) ویژه علاقه‌مندان به هنرهای دستی و دوخت‌های برجسته.</p>
+                    <ul class="bullet-list">
+                        <li>شناخت ابزار، نخ‌ها و پارچه‌های مناسب گلدوزی برزیلی</li>
+                        <li>آموزش دوخت‌های حجمی و سه‌بعدی با پشتیبانی هنرجویان</li>
+                    </ul>
+                </div>
+                <a href="#goldoozi" class="btn-gold">ورود به صفحه گلدوزی سه‌بعدی ←</a>
+            </div>
+        </div>
+    </section>
+
+    
+</div>
+
+<div class="page-block" id="naghashi-parche">
+
+    <div class="breadcrumb"><a href="#home">صفحه اصلی</a> / <a href="#sanaye-dasti">صنایع دستی</a> / طراحی و نقاشی روی پارچه</div>
+    
+    <section class="hero">
+        <span class="hero-badge">دپارتمان صنایع دستی • گروه شغلی صنایع دستی (دوخت‌های سنتی)</span>
+        <h1>دوره جامع طراحی و نقاشی روی پارچه</h1>
+        <div class="slogan">« نقشی بر تن، نمکی بر جان »</div>
+        <p>کد استاندارد: ۷۳/۱۸۴/۰۸۶/۰۵/۱۰۰۰/۱ — آموزش گام‌به‌گام اصول رنگ، انتقال طرح، تکنیک‌های نقاشی و اجرای عملی روی پارچه.</p>
+        <div class="badges-row">
+            <div class="info-pill">کد استاندارد: ۷۳/۱۸۴/۰۸۶/۰۵/۱۰۰۰/۱</div>
+            <div class="info-pill">حداقل نمره عملی قبولی: ۷۰ از ۱۰۰</div>
+        </div>
+    
+        <div class="hero-visual">
+            <img src="naghashi-parche.jpg" alt="دوره جامع طراحی و نقاشی روی پارچه" loading="eager">
+        </div>
+    </section>
+    <section class="section">
+        <h2 class="section-title">سرفصل‌های آموزشی دوره</h2>
+        <div class="cards-grid-2">
+            <div class="card">
+                <div class="card-img-wrap"><img src="watercolor-fabric.webp" alt="سرفصل‌های نقاشی روی پارچه" loading="lazy"></div>
+                    <h3>مراحل و سرفصل‌های دوره</h3>
+                <ul class="bullet-list">
+                    <li>آماده‌سازی، شناخت ابزار و متریال اولیه</li>
+                    <li>آشنایی با اصول رنگ (تعیین رنگ‌های اصلی، مکمل، سرد و گرم و ترکیب رنگ‌ها)</li>
+                    <li>روش‌های انتقال طرح روی پارچه</li>
+                    <li>آموزش تکنیک‌های نقاشی روی پارچه برحسب نوع شست‌وشو و پذیرش</li>
+                    <li>اجرای عملی روی پارچه توسط هنرجو با هدایت و آموزش تکنیک‌ها</li>
+                </ul>
+            </div>
+            <div class="card">
+                <div class="card-img-wrap"><img src="fabric-art.jpg" alt="آثار هنری نقاشی روی پارچه" loading="lazy"></div>
+                    <h3>شرایط ارزیابی و مدرک</h3>
+                <p>این دوره در گروه شغلی صنایع دستی (دوخت‌های سنتی) با کد استاندارد <strong>۷۳/۱۸۴/۰۸۶/۰۵/۱۰۰۰/۱</strong> ارائه می‌شود و حداقل نمره عملی برای قبولی <strong>۷۰ از ۱۰۰</strong> است.</p>
+                <a href="#consult-form" class="btn-gold">درخواست مشاوره و ثبت‌نام</a>
+            </div>
+        </div>
+    </section>
+
+    
+</div>
+
+<div class="page-block" id="goldoozi">
+
+    <div class="breadcrumb"><a href="#home">صفحه اصلی</a> / <a href="#sanaye-dasti">صنایع دستی</a> / گلدوزی سه‌بعدی (برزیلی)</div>
+    
+    <section class="hero">
+        <span class="hero-badge">دپارتمان صنایع دستی</span>
+        <h1>دوره گلدوزی سه‌بعدی (برزیلی)</h1>
+        <div class="slogan">« نقشی بر تن، نمکی بر جان »</div>
+        <p>آموزش تخصصی دوخت‌های برجسته و سه‌بعدی برزیلی روی پارچه با رویکرد عملی و پشتیبانی هنرجویان.</p>
+    
+        <div class="hero-visual">
+            <img src="goldoozi.jpg" alt="دوره گلدوزی سه‌بعدی برزیلی" loading="eager">
+        </div>
+    </section>
+    <section class="section">
+        <h2 class="section-title">سرفصل‌ها و ویژگی‌های دوره</h2>
+        <div class="cards-grid-2">
+            <div class="card">
+                <div class="card-img-wrap"><img src="persian-embroidery.jpg" alt="محتوای آموزشی گلدوزی سه‌بعدی" loading="lazy"></div>
+                    <h3>محتوای آموزشی</h3>
+                <ul class="bullet-list">
+                    <li>شناخت ابزار، نخ‌ها و پارچه‌های مناسب گلدوزی سه‌بعدی (برزیلی)</li>
+                    <li>آموزش تکنیک‌های دوخت حجمی و برجسته</li>
+                    <li>اجرای عملی طرح‌ها روی پارچه</li>
+                </ul>
+            </div>
+            <div class="card">
+                <div class="card-img-wrap"><img src="goldoozi.jpg" alt="پشتیبانی و ثبت‌نام گلدوزی" loading="lazy"></div>
+                    <h3>پشتیبانی و ثبت‌نام</h3>
+                <p>همراه با آموزش عملی، رفع اشکال و پشتیبانی هنرجویان در مسیر یادگیری و تولید آثار دستی.</p>
+                <a href="#consult-form" class="btn-gold">درخواست مشاوره و ثبت‌نام</a>
+            </div>
+        </div>
+    </section>
+
+    
+</div>
+<section class="section section-alt" id="consult-form">
+        <h2 class="section-title">مشاوره و پیش‌ثبت‌نام</h2>
+        <p class="section-subtitle">برای دریافت اطلاعات تکمیلی، شرایط اقساط و رزرو صندلی «آموزشگاه نقش و نمک» فرم زیر را تکمیل کنید</p>
+        <div class="form-box">
+            <form onsubmit="event.preventDefault(); alert('درخواست مشاوره شما ثبت شد. کارشناسان آموزشگاه نقش و نمک به‌زودی با شما تماس می‌گیرند.');">
+                <div class="form-grid">
+                    <input type="text" class="form-control" placeholder="نام و نام خانوادگی" required>
+                    <input type="tel" class="form-control" placeholder="شماره تماس" required>
+                    <input type="text" class="form-control" placeholder="بخش مورد نظر (پوشاک / صنایع غذایی / صنایع دستی)">
+                </div>
+                <textarea class="form-control" rows="3" placeholder="توضیحات یا پرسش شما..." style="margin-bottom:16px;"></textarea>
+                <button type="submit" class="btn-gold" style="width:100%;">ارسال درخواست مشاوره</button>
+            </form>
+        </div>
+    </section>
+    
+    <footer id="contact">
+        <div class="footer-slogan">آموزشگاه نقش و نمک — نقشی بر تن، نمکی بر جان</div>
+        <p class="footer-copy">تمامی حقوق برای آموزشگاه نقش و نمک محفوظ است.</p>
+    </footer>
+
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+    requestAnimationFrame(() => {
+        document.body.classList.add("page-loaded");
+    });
+
+    window.addEventListener("pageshow", (event) => {
+        if (event.persisted) {
+            document.body.classList.remove("page-leaving");
+            document.body.classList.add("page-loaded");
+        }
+    });
+
+    document.querySelectorAll("a[href]").forEach(link => {
+        const href = link.getAttribute("href");
+        if (!href || href.startsWith("#") || href.startsWith("tel:") || href.startsWith("mailto:") || link.target === "_blank") {
+            return;
+        }
+        link.addEventListener("click", (e) => {
+            if (e.ctrlKey || e.metaKey || e.shiftKey) return;
+            e.preventDefault();
+            document.body.classList.remove("page-loaded");
+            document.body.classList.add("page-leaving");
+            setTimeout(() => {
+                window.location.href = href;
+            }, 560);
+        });
+    });
+});
+</script>
+
+
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+    const toggleBtn = document.getElementById("theme-toggle-btn");
+    const iconEl = toggleBtn ? toggleBtn.querySelector(".theme-icon") : null;
+    const textEl = toggleBtn ? toggleBtn.querySelector(".theme-text") : null;
+
+    function syncThemeUI() {
+        const isDark = document.documentElement.getAttribute("data-theme") === "dark";
+        if (iconEl) iconEl.textContent = isDark ? "☀️" : "🌙";
+        if (textEl) textEl.textContent = isDark ? "حالت روشن" : "حالت شب";
+    }
+
+    syncThemeUI();
+
+    if (toggleBtn) {
+        toggleBtn.addEventListener("click", () => {
+            const isDark = document.documentElement.getAttribute("data-theme") === "dark";
+            if (isDark) {
+                document.documentElement.removeAttribute("data-theme");
+                localStorage.setItem("nn-theme", "light");
+            } else {
+                document.documentElement.setAttribute("data-theme", "dark");
+                localStorage.setItem("nn-theme", "dark");
+            }
+            syncThemeUI();
+        });
+    }
+});
+</script>
+
+
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+    const navLinks = [...document.querySelectorAll("header nav a")];
+    const map = {
+        home: "#home",
+        pooshak: "#pooshak",
+        "nazok-doozi": "#pooshak",
+        "zokhim-doozi": "#pooshak",
+        "shalvar-doozi": "#pooshak",
+        "shomiz-sanati": "#pooshak",
+        "lebas-majlesi": "#pooshak",
+        "sanaye-ghazaei": "#sanaye-ghazaei",
+        "workshops-food": "#sanaye-ghazaei",
+        "sanaye-dasti": "#sanaye-dasti",
+        "naghashi-parche": "#sanaye-dasti",
+        goldoozi: "#sanaye-dasti"
+    };
+    function setActive(href) {
+        navLinks.forEach(a => a.classList.toggle("active", a.getAttribute("href") === href));
+    }
+    const blocks = [...document.querySelectorAll(".page-block")];
+    if ("IntersectionObserver" in window) {
+        const obs = new IntersectionObserver((entries) => {
+            const visible = entries.filter(e => e.isIntersecting).sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
+            if (!visible) return;
+            setActive(map[visible.target.id] || "#home");
+        }, { rootMargin: "-20% 0px -60% 0px", threshold: [0.15, 0.4] });
+        blocks.forEach(b => obs.observe(b));
+    }
+});
+</script>
+
+</body>
+</html>

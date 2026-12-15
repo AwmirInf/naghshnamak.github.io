@@ -1,0 +1,82 @@
+name: naghshnamak
+
+services:
+  db:
+    image: postgres:16-alpine
+    container_name: naghshnamak-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: naghsh
+      POSTGRES_PASSWORD: naghsh
+      POSTGRES_DB: naghshnamak
+    ports:
+      - '5432:5432'
+    volumes:
+      - db_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U naghsh -d naghshnamak']
+      interval: 5s
+      timeout: 5s
+      retries: 12
+
+  redis:
+    image: redis:7-alpine
+    container_name: naghshnamak-redis
+    restart: unless-stopped
+    command: ['redis-server', '--appendonly', 'yes']
+    ports:
+      - '6379:6379'
+    volumes:
+      - redis_data:/data
+    healthcheck:
+      test: ['CMD', 'redis-cli', 'ping']
+      interval: 5s
+      timeout: 3s
+      retries: 12
+
+  backend:
+    build: ./backend
+    container_name: naghshnamak-backend
+    restart: unless-stopped
+    environment:
+      DATABASE_URL: postgresql://naghsh:naghsh@db:5432/naghshnamak?schema=public
+      REDIS_URL: redis://redis:6379
+      JWT_SECRET: ${JWT_SECRET:-dev-secret-change-me}
+      JWT_EXPIRES_IN: 12h
+      ADMIN_EMAIL: ${ADMIN_EMAIL:-admin@naghshnamak.ir}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:-Admin@12345}
+      PORT: 3000
+      PUBLIC_DIR: /app/web
+      UPLOAD_DIR: /app/uploads
+      ADMIN_ORIGIN: ${ADMIN_ORIGIN:-*}
+    volumes:
+      - ./web:/app/web:ro
+      - uploads_data:/app/uploads
+    depends_on:
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+
+  site:
+    build: ./site
+    container_name: naghshnamak-site
+    restart: unless-stopped
+    ports:
+      - '3000:80'
+    depends_on:
+      - backend
+
+  admin:
+    build: ./admin
+    container_name: naghshnamak-admin
+    restart: unless-stopped
+    ports:
+      - '8080:80'
+    depends_on:
+      - backend
+
+volumes:
+  db_data:
+  redis_data:
+  uploads_data:
