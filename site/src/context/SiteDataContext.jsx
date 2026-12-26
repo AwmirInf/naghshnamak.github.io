@@ -1,5 +1,5 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react';
-import { fetchSiteContent } from '../api.js';
+import { fetchSiteContent } from '../lib/api.js';
 
 const SiteDataContext = createContext(null);
 

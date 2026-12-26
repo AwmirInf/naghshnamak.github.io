@@ -2,6 +2,8 @@ import { useState } from 'react';
 import { Navigate, useLocation, useNavigate } from 'react-router-dom';
 import { useAuth } from '../auth.jsx';
 import { useTheme } from '../theme.jsx';
+import logoUrl from '../assets/logo.png';
+import squareLogoUrl from '../assets/logo-square.png';
 
 export default function LoginPage() {
   const { user, login } = useAuth();
@@ -42,7 +44,7 @@ export default function LoginPage() {
       </button>
       <div className="auth-card">
         <div className="auth-brand">
-          <div className="brand-mark brand-mark-lg">نقش</div>
+          <img className="brand-mark brand-mark-lg brand-logo" src={isDark ? squareLogoUrl : logoUrl} alt="لوگوی آموزشگاه نقش و نمک" />
           <h1>پنل مدیریت آموزشگاه نقش و نمک</h1>
           <p>برای ادامه، با حساب کارکنان وارد شوید</p>
         </div>

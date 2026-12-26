@@ -260,26 +260,31 @@ nav a:hover, nav a.active {
     font-size: 0.9rem;
 }
 .form-box {
-    max-width: 720px;
+    max-width: 560px;
     margin: 0 auto;
     background-color: var(--bg-white);
     border: 1px solid var(--gold-primary);
     border-radius: 16px;
-    padding: 36px;
+    padding: 24px;
 }
 .form-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-    gap: 16px;
-    margin-bottom: 16px;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 12px;
+    margin-bottom: 12px;
 }
 .form-control {
     width: 100%;
-    padding: 12px 14px;
-    border: 1px solid #dcdcdc;
-    border-radius: 8px;
-    font-size: 0.92rem;
-    background-color: #fcfcfc;
+    padding: 10px 12px;
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+    font-size: 0.88rem;
+    background-color: var(--bg-offwhite);
+}
+.form-control:focus {
+    outline: none;
+    border-color: var(--gold-primary);
+    background-color: #ffffff;
 }
 .form-control:focus {
     outline: none;
@@ -533,6 +538,8 @@ html[data-theme="dark"] .hero-visual {
                 <li><a href="#pooshak">پوشاک</a></li>
                 <li><a href="#sanaye-ghazaei">صنایع غذایی</a></li>
                 <li><a href="#sanaye-dasti">صنایع دستی</a></li>
+                <li><a href="#consult-form" class="nav-link">ثبت نام</a></li>
+                <li><a href="#consult-form" class="nav-link">ورود</a></li>
             </ul>
         </nav>
         <div class="header-actions">

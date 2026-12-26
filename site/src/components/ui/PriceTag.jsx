@@ -1,4 +1,4 @@
-import { formatNumber, formatPrice } from '../format.js';
+import { formatNumber, formatPrice } from '../../lib/format.js';
 
 export default function PriceTag({ price, discountPercent = 0, finalPrice, size = 'normal' }) {
   const base = Number(price) || 0;

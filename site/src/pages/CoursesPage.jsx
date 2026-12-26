@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react';
 import { useSiteData } from '../context/SiteDataContext.jsx';
-import PageHero from '../components/PageHero.jsx';
-import CourseCard from '../components/CourseCard.jsx';
+import PageHero from '../components/ui/PageHero.jsx';
+import CourseCard from '../components/ui/CourseCard.jsx';
 
 export default function CoursesPage({ type = 'COURSE' }) {
   const { courses, workshops, departments, loading, error, reload } = useSiteData();

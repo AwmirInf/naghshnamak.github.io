@@ -4,7 +4,7 @@ import crypto from 'node:crypto';
 import { Router } from 'express';
 import multer from 'multer';
 import { config } from '../config.js';
-import { ApiError } from '../utils.js';
+import { ApiError } from '../lib/utils.js';
 import { requireAuth } from '../middleware/auth.js';
 
 fs.mkdirSync(config.uploadDir, { recursive: true });

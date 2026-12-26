@@ -1,7 +1,9 @@
 import { useSiteData } from '../context/SiteDataContext.jsx';
-import PageHero from '../components/PageHero.jsx';
-import LeadForm from '../components/LeadForm.jsx';
-import Reveal from '../components/Reveal.jsx';
+import { buildSocials } from '../lib/socials.js';
+import { SocialIcon } from '../components/ui/SocialIcons.jsx';
+import PageHero from '../components/ui/PageHero.jsx';
+import LeadForm from '../components/forms/LeadForm.jsx';
+import Reveal from '../components/ui/Reveal.jsx';
 
 export default function ContactPage() {
   const { settings } = useSiteData();
@@ -18,19 +20,7 @@ export default function ContactPage() {
     settings.work_hours && { icon: '⏰', label: 'ساعات کاری', value: settings.work_hours },
   ].filter(Boolean);
 
-  const socials = [
-    settings.instagram && {
-      label: 'اینستاگرام',
-      href: settings.instagram.startsWith('http')
-        ? settings.instagram
-        : `https://instagram.com/${settings.instagram.replace(/^@/, '')}`,
-    },
-    settings.telegram && {
-      label: 'تلگرام',
-      href: settings.telegram.startsWith('http') ? settings.telegram : `https://t.me/${settings.telegram.replace(/^@/, '')}`,
-    },
-    settings.whatsapp && { label: 'واتساپ', href: `https://wa.me/${settings.whatsapp.replace(/\D/g, '')}` },
-  ].filter(Boolean);
+  const socials = buildSocials(settings);
 
   return (
     <>
@@ -72,7 +62,8 @@ export default function ContactPage() {
                 <h3>شبکه‌های اجتماعی</h3>
                 <div className="social-row">
                   {socials.map((item) => (
-                    <a key={item.label} href={item.href} target="_blank" rel="noreferrer" className="social-btn">
+                    <a key={item.key} href={item.href} target="_blank" rel="noreferrer" className={`social-btn social-btn--${item.key}`} aria-label={item.label}>
+                      <SocialIcon name={item.key} />
                       {item.label}
                     </a>
                   ))}

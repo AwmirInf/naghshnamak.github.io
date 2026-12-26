@@ -1,10 +1,10 @@
 import { Router } from 'express';
 import { z } from 'zod';
-import { prisma } from '../db.js';
-import { ApiError, asyncHandler, parseId, slugify } from '../utils.js';
+import { all, find, findById, insert as dbInsert, update as dbUpdate, remove as dbRemove } from '../lib/store.js';
+import { ApiError, asyncHandler, parseId, slugify } from '../lib/utils.js';
 import { requireAuth, requireRole } from '../middleware/auth.js';
 import { validate } from '../middleware/validate.js';
-import { cacheDel, PUBLIC_SITE_CACHE_KEY } from '../redis.js';
+import { cacheDel, PUBLIC_SITE_CACHE_KEY } from '../lib/cache.js';
 import { normalizeCourseOrder } from '../course-order.js';
 
 const router = Router();
@@ -68,25 +68,28 @@ router.get(
     const type = req.query.type;
     const departmentId = req.query.departmentId ? Number(req.query.departmentId) : undefined;
 
-    const courses = await prisma.course.findMany({
-      where: {
-        ...(type === 'COURSE' || type === 'WORKSHOP' ? { type } : {}),
-        ...(departmentId ? { departmentId } : {}),
-        ...(q
-          ? {
-              OR: [
-                { title: { contains: q, mode: 'insensitive' } },
-                { slug: { contains: q, mode: 'insensitive' } },
-              ],
-            }
-          : {}),
-      },
-      include: {
-        department: { select: { id: true, title: true, slug: true } },
-        _count: { select: { leads: true, discounts: true } },
-      },
-      orderBy: [{ sortOrder: 'asc' }, { id: 'desc' }],
-    });
+    const needle = q.toLowerCase();
+    const courses = all('courses')
+      .filter((course) => (type === 'COURSE' || type === 'WORKSHOP' ? course.type === type : true))
+      .filter((course) => (departmentId ? course.departmentId === departmentId : true))
+      .filter(
+        (course) =>
+          !needle ||
+          course.title.toLowerCase().includes(needle) ||
+          course.slug.toLowerCase().includes(needle),
+      )
+      .sort((a, b) => a.sortOrder - b.sortOrder || b.id - a.id)
+      .map((course) => {
+        const department = course.departmentId ? findById('departments', course.departmentId) : null;
+        return {
+          ...course,
+          department: department ? { id: department.id, title: department.title, slug: department.slug } : null,
+          _count: {
+            leads: all('leads').filter((lead) => lead.courseId === course.id).length,
+            discounts: all('discounts').filter((discount) => discount.courseId === course.id).length,
+          },
+        };
+      });
     res.json({ courses });
   }),
 );
@@ -95,11 +98,13 @@ router.get(
   '/:id',
   asyncHandler(async (req, res) => {
     const id = parseId(req.params.id);
-    const course = await prisma.course.findUnique({
-      where: { id },
-      include: { department: true, discounts: true },
-    });
-    if (!course) throw new ApiError(404, 'دوره یافت نشد');
+    const found = findById('courses', id);
+    if (!found) throw new ApiError(404, 'دوره یافت نشد');
+    const course = {
+      ...found,
+      department: found.departmentId ? findById('departments', found.departmentId) : null,
+      discounts: find('discounts', (discount) => discount.courseId === found.id),
+    };
     res.json({ course });
   }),
 );
@@ -109,10 +114,10 @@ router.post(
   requireRole('ADMIN'),
   validate(schema),
   asyncHandler(async (req, res) => {
-    const created = await prisma.course.create({ data: normalize(req.body) });
-    await normalizeCourseOrder(prisma);
-    const course = await prisma.course.findUnique({ where: { id: created.id } });
-    await cacheDel(PUBLIC_SITE_CACHE_KEY);
+    const created = dbInsert('courses', normalize(req.body));
+    await normalizeCourseOrder();
+    const course = findById('courses', created.id);
+    cacheDel(PUBLIC_SITE_CACHE_KEY);
     res.status(201).json({ course });
   }),
 );
@@ -123,7 +128,7 @@ router.patch(
   validate(schema.partial()),
   asyncHandler(async (req, res) => {
     const id = parseId(req.params.id);
-    const existing = await prisma.course.findUnique({ where: { id } });
+    const existing = findById('courses', id);
     if (!existing) throw new ApiError(404, 'دوره یافت نشد');
 
     const data = { ...req.body };
@@ -135,10 +140,10 @@ router.patch(
     if (data.capacity !== undefined) data.capacity = data.capacity || null;
     if (data.curriculum !== undefined) data.curriculum = cleanCurriculum(data.curriculum);
 
-    const updated = await prisma.course.update({ where: { id }, data });
-    await normalizeCourseOrder(prisma);
-    const course = await prisma.course.findUnique({ where: { id: updated.id } });
-    await cacheDel(PUBLIC_SITE_CACHE_KEY);
+    const updated = dbUpdate('courses', id, data);
+    await normalizeCourseOrder();
+    const course = findById('courses', updated.id);
+    cacheDel(PUBLIC_SITE_CACHE_KEY);
     res.json({ course });
   }),
 );
@@ -148,9 +153,9 @@ router.delete(
   requireRole('ADMIN'),
   asyncHandler(async (req, res) => {
     const id = parseId(req.params.id);
-    await prisma.course.delete({ where: { id } });
-    await normalizeCourseOrder(prisma);
-    await cacheDel(PUBLIC_SITE_CACHE_KEY);
+    dbRemove('courses', id);
+    await normalizeCourseOrder();
+    cacheDel(PUBLIC_SITE_CACHE_KEY);
     res.json({ ok: true });
   }),
 );

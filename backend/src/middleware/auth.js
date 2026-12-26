@@ -1,9 +1,9 @@
 import crypto from 'node:crypto';
 import jwt from 'jsonwebtoken';
 import { config } from '../config.js';
-import { prisma } from '../db.js';
-import { ApiError, asyncHandler } from '../utils.js';
-import { cacheGet, cacheSet } from '../redis.js';
+import { findById } from '../lib/store.js';
+import { ApiError, asyncHandler } from '../lib/utils.js';
+import { cacheGet, cacheSet } from '../lib/cache.js';
 
 export function signToken(user) {
   return jwt.sign(
@@ -29,7 +29,7 @@ export const requireAuth = asyncHandler(async (req, _res, next) => {
     throw new ApiError(401, 'نشست شما بسته شده است، دوباره وارد شوید');
   }
 
-  const user = await prisma.user.findUnique({ where: { id: Number(payload.sub) } });
+  const user = findById('users', Number(payload.sub));
   if (!user || !user.isActive) throw new ApiError(401, 'حساب کاربری غیرفعال است');
 
   req.user = { id: user.id, name: user.name, email: user.email, role: user.role };

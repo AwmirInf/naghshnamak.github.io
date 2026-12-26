@@ -1,10 +1,11 @@
 import { Router } from 'express';
 import rateLimit from 'express-rate-limit';
 import { z } from 'zod';
-import { prisma } from '../db.js';
-import { ApiError, asyncHandler, finalPrice, publicCourse } from '../utils.js';
+import { all, find, findById, findOne, getSettingsMap, insert as dbInsert, update as dbUpdate, saveDb } from '../lib/store.js';
+import { ApiError, asyncHandler, finalPrice, publicCourse } from '../lib/utils.js';
 import { validate } from '../middleware/validate.js';
-import { cacheGet, cacheSet, PUBLIC_SITE_CACHE_KEY } from '../redis.js';
+import { cacheGet, cacheSet, PUBLIC_SITE_CACHE_KEY } from '../lib/cache.js';
+import { optionalStudent } from '../middleware/studentAuth.js';
 
 const router = Router();
 
@@ -21,29 +22,32 @@ export const PUBLIC_SETTING_KEYS = [
   'work_hours',
 ];
 
-async function getPublicSettings() {
-  const rows = await prisma.setting.findMany({ where: { key: { in: PUBLIC_SETTING_KEYS } } });
-  return Object.fromEntries(rows.map((row) => [row.key, row.value]));
+function getPublicSettings() {
+  const map = getSettingsMap();
+  return Object.fromEntries(
+    PUBLIC_SETTING_KEYS.filter((key) => map[key]).map((key) => [key, map[key].value]),
+  );
 }
 
-export async function buildSiteContent() {
-  const [settings, departments, courses, workshops] = await Promise.all([
-    getPublicSettings(),
-    prisma.department.findMany({
-      where: { isActive: true },
-      orderBy: [{ sortOrder: 'asc' }, { id: 'asc' }],
-    }),
-    prisma.course.findMany({
-      where: { isActive: true, type: 'COURSE' },
-      include: { department: { select: { slug: true } } },
-      orderBy: [{ sortOrder: 'asc' }, { id: 'asc' }],
-    }),
-    prisma.course.findMany({
-      where: { isActive: true, type: 'WORKSHOP' },
-      include: { department: { select: { slug: true } } },
-      orderBy: [{ sortOrder: 'asc' }, { id: 'asc' }],
-    }),
-  ]);
+function withDepartment(course) {
+  const department = course.departmentId ? findById('departments', course.departmentId) : null;
+  return { ...course, department: department ? { slug: department.slug } : null };
+}
+
+export function buildSiteContent() {
+  const settings = getPublicSettings();
+  const bySortThenId = (a, b) => a.sortOrder - b.sortOrder || a.id - b.id;
+  const departments = all('departments')
+    .filter((department) => department.isActive)
+    .sort(bySortThenId);
+  const courses = all('courses')
+    .filter((course) => course.isActive && course.type === 'COURSE')
+    .sort(bySortThenId)
+    .map(withDepartment);
+  const workshops = all('courses')
+    .filter((course) => course.isActive && course.type === 'WORKSHOP')
+    .sort(bySortThenId)
+    .map(withDepartment);
 
   return {
     settings,
@@ -62,22 +66,24 @@ export async function buildSiteContent() {
 router.get(
   '/site',
   asyncHandler(async (_req, res) => {
-    const cached = await cacheGet(PUBLIC_SITE_CACHE_KEY);
+    // سی ثانیه کش سمت مرورگر/پروکسی کافی است؛ ویرایش پنل حداکثر با همین فاصله دیده می‌شود
+    res.setHeader('Cache-Control', 'public, max-age=30, stale-while-revalidate=60');
+    const cached = cacheGet(PUBLIC_SITE_CACHE_KEY);
     if (cached) return res.json(cached);
 
-    const content = await buildSiteContent();
-    await cacheSet(PUBLIC_SITE_CACHE_KEY, content, 120);
+    const content = buildSiteContent();
+    cacheSet(PUBLIC_SITE_CACHE_KEY, content, 120);
     res.json(content);
   }),
 );
 
-export async function findValidDiscount(code, courseId) {
+export function findValidDiscount(code, courseId) {
   if (!code) return null;
   const now = new Date();
-  const discount = await prisma.discount.findUnique({ where: { code: String(code).trim().toUpperCase() } });
+  const discount = findOne('discounts', (row) => row.code === String(code).trim().toUpperCase());
   if (!discount || !discount.isActive) return null;
-  if (discount.startsAt && discount.startsAt > now) return null;
-  if (discount.expiresAt && discount.expiresAt < now) return null;
+  if (discount.startsAt && new Date(discount.startsAt) > now) return null;
+  if (discount.expiresAt && new Date(discount.expiresAt) < now) return null;
   if (discount.maxUses !== null && discount.usedCount >= discount.maxUses) return null;
   if (discount.courseId && courseId && discount.courseId !== courseId) return null;
   return discount;
@@ -88,7 +94,7 @@ router.get(
   asyncHandler(async (req, res) => {
     const code = String(req.params.code || '').trim().toUpperCase();
     const courseId = req.query.courseId ? Number(req.query.courseId) : undefined;
-    const discount = await findValidDiscount(code, courseId);
+    const discount = findValidDiscount(code, courseId);
     if (!discount) throw new ApiError(404, 'کد تخفیف معتبر نیست یا منقضی شده است');
     res.json({
       discount: {
@@ -105,20 +111,25 @@ router.get(
 router.get(
   '/courses/:slug',
   asyncHandler(async (req, res) => {
-    const course = await prisma.course.findFirst({
-      where: { slug: req.params.slug, isActive: true },
-      include: {
-        department: { select: { slug: true, title: true } },
-        discounts: {
-          where: {
-            isActive: true,
-            OR: [{ expiresAt: null }, { expiresAt: { gt: new Date() } }],
-          },
-          select: { code: true, percent: true, expiresAt: true, maxUses: true, usedCount: true },
-        },
-      },
-    });
-    if (!course) throw new ApiError(404, 'دوره یافت نشد');
+    const found = findOne('courses', (row) => row.slug === req.params.slug && row.isActive);
+    if (!found) throw new ApiError(404, 'دوره یافت نشد');
+
+    const department = found.departmentId ? findById('departments', found.departmentId) : null;
+    const course = { ...found, department: department ? { slug: department.slug, title: department.title } : null };
+    const now = new Date();
+    const discounts = find(
+      'discounts',
+      (discount) =>
+        discount.courseId === found.id &&
+        discount.isActive &&
+        (!discount.expiresAt || new Date(discount.expiresAt) > now),
+    ).map((discount) => ({
+      code: discount.code,
+      percent: discount.percent,
+      expiresAt: discount.expiresAt,
+      maxUses: discount.maxUses,
+      usedCount: discount.usedCount,
+    }));
 
     res.json({
       course: {
@@ -126,7 +137,7 @@ router.get(
         description: course.description,
         curriculum: Array.isArray(course.curriculum) ? course.curriculum : [],
         department: course.department,
-        discounts: course.discounts.filter((d) => d.maxUses === null || d.usedCount < d.maxUses),
+        discounts: discounts.filter((d) => d.maxUses === null || d.usedCount < d.maxUses),
       },
     });
   }),
@@ -160,32 +171,34 @@ const leadSchema = z.object({
 router.post(
   '/leads',
   leadLimiter,
+  optionalStudent,
   validate(leadSchema),
   asyncHandler(async (req, res) => {
     const { fullName, phone, departmentText, message, courseSlug, discountCode } = req.body;
 
     const course = courseSlug
-      ? await prisma.course.findFirst({ where: { slug: courseSlug, isActive: true } })
+      ? findOne('courses', (row) => row.slug === courseSlug && row.isActive)
       : null;
 
-    const discount = await findValidDiscount(discountCode, course?.id);
+    const discount = findValidDiscount(discountCode, course?.id);
+    if (discountCode?.trim() && !discount) {
+      throw new ApiError(400, 'کد تخفیف معتبر نیست یا منقضی شده است');
+    }
 
-    const lead = await prisma.$transaction(async (tx) => {
-      const created = await tx.lead.create({
-        data: {
-          fullName,
-          phone,
-          departmentText: departmentText || null,
-          message: message || null,
-          courseId: course?.id ?? null,
-          discountId: discount?.id ?? null,
-        },
-      });
-      if (discount) {
-        await tx.discount.update({ where: { id: discount.id }, data: { usedCount: { increment: 1 } } });
-      }
-      return created;
+    // این بخش تا قبل از saveDb هیچ await نداره، پس در عمل اتمیکه (معادل تراکنش قبلی)
+    const lead = dbInsert('leads', {
+      fullName,
+      phone,
+      departmentText: departmentText || null,
+      message: message || null,
+      courseId: course?.id ?? null,
+      discountId: discount?.id ?? null,
+      studentId: req.student?.id ?? null,
     });
+    if (discount) {
+      dbUpdate('discounts', discount.id, { usedCount: discount.usedCount + 1 });
+    }
+    await saveDb();
 
     res.status(201).json({
       ok: true,

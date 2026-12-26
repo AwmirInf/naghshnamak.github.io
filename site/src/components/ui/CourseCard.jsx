@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom';
-import { imageUrl } from '../api.js';
-import { formatNumber } from '../format.js';
+import { imageUrl } from '../../lib/api.js';
+import { formatNumber } from '../../lib/format.js';
 import PriceTag from './PriceTag.jsx';
 import Reveal from './Reveal.jsx';
 
@@ -11,7 +11,7 @@ export default function CourseCard({ course, departmentTitle, delay = 0 }) {
     <Reveal as="article" className="course-card" delay={delay}>
       <Link to={to} className="course-media" aria-label={course.title}>
         {course.image ? (
-          <img src={imageUrl(course.image)} alt={course.title} loading="lazy" />
+          <img src={imageUrl(course.image)} alt={course.title} loading="lazy" decoding="async" />
         ) : (
           <span className="media-fallback">نقش و نمک</span>
         )}
@@ -32,9 +32,14 @@ export default function CourseCard({ course, departmentTitle, delay = 0 }) {
         {course.summary ? <p>{course.summary}</p> : null}
 
         <div className="course-meta">
-          {course.durationText ? <span>⏳ {course.durationText}</span> : null}
-          {course.scheduleText ? <span>🗓 {course.scheduleText}</span> : null}
-          {course.capacity ? <span>👥 ظرفیت {formatNumber(course.capacity)} نفر</span> : null}
+          <span className="course-meta-row">
+            {course.durationText ? <>⏳ {course.durationText}</> : null}
+            {course.durationText && course.scheduleText ? ' • ' : null}
+            {course.scheduleText ? <>🗓 {course.scheduleText}</> : null}
+          </span>
+          <span className="course-meta-row">
+            {course.capacity ? <>👥 ظرفیت {formatNumber(course.capacity)} نفر</> : null}
+          </span>
         </div>
 
         <div className="course-foot">

@@ -3,28 +3,30 @@
    ========================================================= */
 
 :root {
-  --bg: #faf7f1;
-  --bg-soft: #f3ece0;
-  --surface: #ffffff;
-  --surface-2: #fbf8f3;
-  --text: #201a13;
-  --muted: #6f6457;
-  --gold: #c19a5b;
-  --gold-strong: #a37d3e;
-  --gold-soft: #f2e6d1;
-  --border: #e9dfcf;
+  --bg: #F8F5ED;
+  --bg-soft: #F3E8D0;
+  --surface: #FFFDF8;
+  --surface-2: #F0E8D0;
+  --text: #171310;
+  --muted: #6F6456;
+  --gold: #C49A55;
+  --gold-strong: #A37D3E;
+  --gold-soft: #F2E7D0;
+  --border: #E8DFD0;
   --green: #2f8f5b;
-  --green-soft: #e7f4ec;
+  --green-soft: rgba(47, 143, 91, 0.12);
   --red: #bf4a3e;
-  --red-soft: #fbeae7;
+  --red-soft: rgba(191, 74, 62, 0.1);
   --blue: #3a6ea5;
-  --blue-soft: #e8f0f8;
-  --shadow-sm: 0 8px 24px -16px rgba(50, 37, 20, 0.3);
-  --shadow-md: 0 24px 60px -30px rgba(50, 37, 20, 0.35);
-  --shadow-lg: 0 40px 90px -50px rgba(50, 37, 20, 0.5);
-  --radius-sm: 12px;
-  --radius: 18px;
-  --radius-lg: 26px;
+  --blue-soft: rgba(58, 110, 165, 0.12);
+  --gold-accent: #B88E4A;
+  --dark-brown: #3D2F28;
+  --shadow-sm: 0 4px 12px -4px rgba(0, 0, 0, 0.08);
+  --shadow-md: 0 12px 30px -12px rgba(0, 0, 0, 0.12);
+  --shadow-lg: 0 20px 50px -16px rgba(0, 0, 0, 0.15);
+  --radius-sm: 14px;
+  --radius: 20px;
+  --radius-lg: 28px;
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
   --font: 'Vazirmatn', 'Segoe UI', Tahoma, sans-serif;
 }
@@ -46,6 +48,8 @@
   --red-soft: rgba(191, 74, 62, 0.16);
   --blue: #8fb6e0;
   --blue-soft: rgba(58, 110, 165, 0.18);
+  --gold-accent: #c9a86a;
+  --dark-brown: #e0d0c8;
   --shadow-sm: 0 8px 24px -16px rgba(0, 0, 0, 0.6);
   --shadow-md: 0 24px 60px -30px rgba(0, 0, 0, 0.7);
   --shadow-lg: 0 40px 90px -50px rgba(0, 0, 0, 0.85);
@@ -281,16 +285,53 @@ p {
 }
 
 .brand-mark {
-  width: 44px;
-  height: 44px;
-  border-radius: 13px;
+  width: 48px;
+  flex-shrink: 0;
   display: grid;
   place-items: center;
-  background: linear-gradient(140deg, #e8c88f, var(--gold) 55%, #a37f3f);
-  color: #171310;
-  font-weight: 900;
-  font-size: 0.9rem;
-  box-shadow: 0 10px 22px -12px rgba(163, 127, 63, 0.8);
+}
+
+.site-header .header-logo {
+  width: 52px;
+  height: 52px;
+  object-fit: contain;
+  flex-shrink: 0;
+  padding: 4px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 50% 38%, var(--gold-soft), transparent 72%), var(--surface);
+  box-shadow:
+    0 0 0 1px color-mix(in srgb, var(--gold) 30%, transparent),
+    0 8px 20px -10px rgba(30, 22, 12, 0.35);
+  -webkit-mask-image: radial-gradient(circle, #000 63%, transparent 75%);
+  mask-image: radial-gradient(circle, #000 63%, transparent 75%);
+  transition: transform 0.35s var(--ease);
+}
+
+.brand:hover .header-logo {
+  transform: scale(1.06) rotate(-2deg);
+}
+
+img.brand-logo {
+  width: 48px;
+  height: 48px;
+  object-fit: contain;
+  flex-shrink: 0;
+  padding: 4px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 50% 38%, rgba(214, 176, 119, 0.22), transparent 72%), #241d15;
+  box-shadow: 0 0 0 1px rgba(214, 176, 119, 0.35);
+  -webkit-mask-image: radial-gradient(circle, #000 63%, transparent 75%);
+  mask-image: radial-gradient(circle, #000 63%, transparent 75%);
+}
+
+.brand-mark img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.brand-mark:hover {
+  transform: scale(1.05);
 }
 
 .brand-text {
@@ -318,12 +359,26 @@ p {
 }
 
 .nav-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
   padding: 9px 14px;
   border-radius: 999px;
   font-size: 0.9rem;
   font-weight: 600;
   color: var(--muted);
   transition: color 0.25s var(--ease), background 0.25s var(--ease);
+}
+
+.nav-link svg {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+  opacity: 0.85;
+}
+
+.nav-link.active svg {
+  color: var(--gold-strong);
 }
 
 .nav-link:hover {
@@ -344,6 +399,72 @@ p {
   flex-shrink: 0;
 }
 
+.header-auth-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 12px;
+  border-radius: 999px;
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--muted);
+  white-space: nowrap;
+  transition: color 0.25s var(--ease), background 0.25s var(--ease);
+}
+
+.header-auth-link svg {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+}
+
+/* ثبت‌نام: قرص طلایی ملایم، بدون خط دور */
+.header-auth-link--register {
+  background: var(--gold-soft);
+  color: var(--gold-strong);
+}
+
+.header-auth-link--register:hover {
+  color: var(--gold-strong);
+  background: color-mix(in srgb, var(--gold) 26%, var(--gold-soft));
+}
+
+.header-auth-link--register.active {
+  background: color-mix(in srgb, var(--gold) 32%, var(--gold-soft));
+}
+
+.header-auth-link:hover {
+  color: var(--text);
+  background: var(--surface-2);
+}
+
+.header-auth-link.active {
+  color: var(--gold-strong);
+  background: var(--gold-soft);
+}
+
+.header-logout-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 12px;
+  border: none;
+  border-radius: 999px;
+  background: transparent;
+  font: inherit;
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--muted);
+  cursor: pointer;
+  white-space: nowrap;
+  transition: color 0.25s var(--ease), background 0.25s var(--ease);
+}
+
+.header-logout-btn:hover {
+  color: var(--red);
+  background: var(--red-soft);
+}
+
 .theme-btn {
   width: 40px;
   height: 40px;
@@ -360,6 +481,23 @@ p {
 .theme-btn:hover {
   border-color: var(--gold);
   transform: rotate(-12deg);
+}
+
+.theme-btn svg {
+  width: 18px;
+  height: 18px;
+  color: var(--gold-strong);
+}
+
+.menu-btn svg {
+  width: 20px;
+  height: 20px;
+}
+
+.header-cta svg {
+  width: 15px;
+  height: 15px;
+  flex-shrink: 0;
 }
 
 .menu-btn {
@@ -553,10 +691,12 @@ p {
 }
 
 @keyframes float {
+
   0%,
   100% {
     transform: translateY(0);
   }
+
   50% {
     transform: translateY(-8px);
   }
@@ -583,7 +723,7 @@ p {
   position: relative;
 }
 
-.stat + .stat {
+.stat+.stat {
   border-inline-start: 1px solid var(--border);
 }
 
@@ -1050,7 +1190,7 @@ p {
   font-size: 0.82rem;
 }
 
-.field > span {
+.field>span {
   font-weight: 600;
   color: var(--text);
 }
@@ -1337,7 +1477,7 @@ p {
   margin-bottom: 22px;
 }
 
-.meta-list > div {
+.meta-list>div {
   background: color-mix(in srgb, var(--surface) 70%, transparent);
   border: 1px solid var(--border);
   border-radius: 14px;
@@ -1424,7 +1564,7 @@ p {
   font-size: 0.8rem;
 }
 
-.prose-card > p {
+.prose-card>p {
   color: var(--muted);
   font-size: 0.9rem;
   line-height: 2;
@@ -1601,7 +1741,7 @@ p {
   margin-bottom: 4px;
 }
 
-.aside-card > p {
+.aside-card>p {
   margin-bottom: 16px;
   font-size: 0.78rem;
 }
@@ -1693,7 +1833,7 @@ p {
   margin-bottom: 4px;
 }
 
-.contact-form-card > p {
+.contact-form-card>p {
   margin-bottom: 18px;
   font-size: 0.8rem;
 }
@@ -1924,6 +2064,24 @@ p {
   translate: 0 0;
 }
 
+/* ---------- انیمیشن جابه‌جایی بین صفحات ---------- */
+.page-transition {
+  animation: page-in 0.5s var(--ease) both;
+}
+
+@keyframes page-in {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+    filter: blur(3px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+    filter: none;
+  }
+}
+
 /* ---------- دارک مود ---------- */
 [data-theme='dark'] .hero {
   background:
@@ -1984,10 +2142,20 @@ p {
   }
 
   .mobile-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
     padding: 12px 14px;
     border-radius: 12px;
     font-weight: 600;
     color: var(--muted);
+  }
+
+  .mobile-link svg {
+    width: 18px;
+    height: 18px;
+    flex-shrink: 0;
+    color: var(--gold-strong);
   }
 
   .mobile-link.active {
@@ -1997,6 +2165,57 @@ p {
 
   .mobile-cta {
     margin-top: 10px;
+  }
+
+  .mobile-auth-row {
+    display: flex;
+    gap: 10px;
+    margin-top: 10px;
+  }
+
+  .mobile-auth-row > * {
+    flex: 1;
+  }
+
+  .mobile-auth-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 11px 14px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: var(--surface);
+    font: inherit;
+    font-size: 0.88rem;
+    font-weight: 700;
+    color: var(--text);
+    text-align: center;
+    cursor: pointer;
+    transition: border-color 0.25s var(--ease), background 0.25s var(--ease);
+  }
+
+  .mobile-auth-link:hover {
+    border-color: var(--gold);
+    background: var(--gold-soft);
+  }
+
+  .mobile-auth-link svg {
+    width: 16px;
+    height: 16px;
+    flex-shrink: 0;
+    color: var(--gold-strong);
+  }
+
+  .mobile-auth-link--register {
+    border-color: transparent;
+    background: var(--gold-soft);
+    color: var(--gold-strong);
+  }
+
+  .mobile-auth-link.active {
+    border-color: var(--gold);
+    background: var(--gold-soft);
+    color: var(--gold-strong);
   }
 
   .hero-grid,
@@ -2034,7 +2253,7 @@ p {
     gap: 20px 12px;
   }
 
-  .stat + .stat {
+  .stat+.stat {
     border-inline-start: none;
   }
 
@@ -2052,7 +2271,9 @@ p {
     height: 68px;
   }
 
-  .header-cta {
+  .header-cta,
+  .header-auth-link,
+  .header-logout-btn {
     display: none;
   }
 
@@ -2279,5 +2500,438 @@ p {
   *::after {
     animation-duration: 0.01ms !important;
     transition-duration: 0.01ms !important;
+  }
+}
+
+
+/* =========================================================
+   Authentication Pages — Login Design
+   ========================================================= */
+
+.auth-page {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  padding: 0 20px 28px;
+  direction: rtl;
+  overflow-x: hidden;
+  background:
+    radial-gradient(700px 350px at 50% 0%, var(--gold-soft), transparent 70%),
+    var(--bg);
+}
+
+/* تصویر بالای صفحه */
+.auth-visual {
+  width: calc(100% + 40px);
+  /* ارتفاع ثابت نداشت باشد تا سه خط متن (عنوان کوچک، تیتر، توضیح) از باکس بیرون نزنند */
+  min-height: 196px;
+  padding: 26px 0;
+  box-sizing: border-box;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  overflow: hidden;
+  border-radius: 0 0 28px 28px;
+}
+
+.auth-visual::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg,
+      rgba(20, 15, 10, 0.55),
+      rgba(20, 15, 10, 0.72));
+}
+
+.auth-visual-content {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 1120px;
+  padding: 0 24px;
+  box-sizing: border-box;
+  text-align: center;
+  color: #fff;
+}
+
+.auth-visual .eyebrow {
+  color: #f0d39d;
+  font-size: 0.85rem;
+  line-height: 1.6;
+  white-space: nowrap;
+}
+
+.auth-visual h1 {
+  color: #fff;
+  font-size: clamp(1.7rem, 4vw, 2.5rem);
+  line-height: 1.35;
+  margin: 8px 0 6px;
+}
+
+.auth-visual p {
+  color: rgba(255, 255, 255, 0.9);
+  font-size: 0.95rem;
+  line-height: 1.8;
+  max-width: 960px;
+  margin: 0 auto;
+  overflow-wrap: break-word;
+}
+
+/* در دسکتاپِ پهن، جمله توضیحی تک‌خطی می‌ماند تا «پیگیری کنید» تنها از خط پایین آویزان نشود */
+@media (min-width: 1100px) {
+  .auth-visual p {
+    white-space: nowrap;
+  }
+}
+
+/* کارت ورود */
+.auth-page>.auth-card {
+  position: relative;
+  width: 100%;
+  max-width: 420px;
+  margin: 18px auto 0;
+  padding: 24px 26px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 24px;
+  box-shadow: var(--shadow-lg);
+  overflow: hidden;
+}
+
+.auth-page>.auth-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+}
+
+.auth-card-logo {
+  text-align: center;
+  margin-bottom: 16px;
+}
+
+.auth-card-logo h2 {
+  color: var(--dark-brown);
+  font-size: 1.4rem;
+  margin-bottom: 3px;
+}
+
+.auth-card-logo p {
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+.auth-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.auth-form .field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 0;
+}
+
+.auth-form .field label {
+  color: var(--text);
+  font-size: 0.88rem;
+  font-weight: 700;
+}
+
+.auth-form .field input {
+  width: 100%;
+  min-width: 0;
+  padding: 11px 13px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--surface-2);
+  color: var(--text);
+  font-family: var(--font);
+  font-size: 0.92rem;
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.auth-form .field input:focus {
+  border-color: var(--gold);
+  box-shadow: 0 0 0 4px var(--gold-soft);
+}
+
+.auth-form .field input::placeholder {
+  color: var(--muted);
+}
+
+/* نمایش و مخفی کردن رمز */
+.password-input-wrapper {
+  position: relative;
+  width: 100%;
+}
+
+.password-input-wrapper input {
+  padding-inline-end: 48px !important;
+}
+
+.password-toggle-btn {
+  position: absolute;
+  top: 50%;
+  inset-inline-end: 12px;
+  transform: translateY(-50%);
+  display: grid;
+  place-items: center;
+  padding: 5px;
+  border: none;
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+}
+
+.password-toggle-btn:hover {
+  color: var(--gold-strong);
+}
+
+/* پیام خطا */
+.auth-form .form-message {
+  margin: 0;
+  text-align: center;
+}
+
+/* دکمه ورود */
+.auth-form .btn-primary {
+  width: 100%;
+  min-height: 48px;
+  margin-top: 5px;
+  border-radius: 12px;
+  font-family: var(--font);
+  font-size: 0.95rem;
+}
+
+/* لینک ثبت نام */
+.auth-form .auth-switch {
+  margin: 5px 0 0;
+  padding-top: 18px;
+  border-top: 1px solid var(--border);
+  text-align: center;
+  color: var(--muted);
+  font-size: 0.88rem;
+}
+
+.auth-form .auth-switch a {
+  color: var(--gold-strong);
+  font-weight: 800;
+}
+
+.auth-form .auth-switch a:hover {
+  text-decoration: underline;
+}
+
+/* حالت تاریک */
+[data-theme='dark'] .auth-page {
+  background:
+    radial-gradient(700px 350px at 50% 0%, rgba(214, 176, 119, 0.12), transparent 70%),
+    var(--bg);
+}
+
+/* موبایل */
+@media (max-width: 640px) {
+  .auth-page {
+    padding: 0 14px 28px;
+  }
+
+  .auth-visual {
+    width: calc(100% + 28px);
+    min-height: 176px;
+    padding: 22px 0;
+  }
+
+  .auth-visual-content {
+    padding: 0 18px;
+  }
+
+  .auth-visual h1 {
+    font-size: 1.65rem;
+    margin: 6px 0 4px;
+  }
+
+  .auth-visual p {
+    font-size: 0.8rem;
+    line-height: 1.8;
+    white-space: normal;
+  }
+
+  .auth-page>.auth-card {
+    margin-top: 14px;
+    padding: 20px 16px;
+    border-radius: 20px;
+  }
+
+  .auth-card-logo h2 {
+    font-size: 1.3rem;
+  }
+
+  .site-header .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+  }
+
+  .site-header .brand-text {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+
+  .site-header .header-logo {
+    width: 32px;
+    height: 32px;
+    flex-basis: 32px;
+  }
+}
+
+/* ---------- پروفایل دانشجویی ---------- */
+.profile-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 26px;
+  box-shadow: var(--shadow-sm);
+  margin-bottom: 30px;
+  max-width: 760px;
+}
+
+.profile-card-title {
+  font-size: 1.05rem;
+  margin-bottom: 16px;
+}
+
+.profile-summary {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding-bottom: 20px;
+  margin-bottom: 20px;
+  border-bottom: 1px solid var(--border);
+}
+
+.profile-avatar {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: var(--gold-soft);
+  border: 1px solid color-mix(in srgb, var(--gold) 30%, transparent);
+  color: var(--gold-strong);
+  font-size: 1.4rem;
+  font-weight: 900;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.profile-summary strong {
+  font-size: 1.05rem;
+}
+
+.profile-summary p {
+  font-size: 0.85rem;
+  line-height: 1.7;
+}
+
+.form-grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  margin-bottom: 18px;
+}
+
+.profile-actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 4px;
+}
+
+.profile-card .form-message {
+  margin-top: 14px;
+}
+
+.profile-list {
+  list-style: none;
+  margin: 0 0 34px;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  max-width: 760px;
+}
+
+.profile-list li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 14px 18px;
+  font-size: 0.9rem;
+}
+
+.profile-list a {
+  color: var(--gold-strong);
+  font-weight: 700;
+}
+
+.profile-list a:hover {
+  text-decoration: underline;
+}
+
+.lead-form-compact {
+  gap: 10px;
+}
+
+@media (max-width: 640px) {
+  .profile-card {
+    padding: 20px 18px;
+  }
+
+  .form-grid-2 {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ---------- فرم ثبت‌نام دو ستونه (جا شدن کامل فرم بدون اسکرول) ---------- */
+.auth-page>.auth-card--wide {
+  max-width: 580px;
+}
+
+.auth-form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.auth-form-grid .field {
+  min-width: 0;
+}
+
+.auth-field-full {
+  grid-column: 1 / -1;
+}
+
+@media (max-width: 640px) {
+  .auth-form-grid {
+    grid-template-columns: 1fr;
   }
 }

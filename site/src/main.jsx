@@ -4,7 +4,7 @@ import { BrowserRouter } from 'react-router-dom';
 import App from './App.jsx';
 import { ThemeProvider } from './context/ThemeContext.jsx';
 import { SiteDataProvider } from './context/SiteDataContext.jsx';
-import ScrollToTop from './components/ScrollToTop.jsx';
+import ScrollToTop from './components/ui/ScrollToTop.jsx';
 import './styles.css';
 
 ReactDOM.createRoot(document.getElementById('root')).render(

@@ -1,10 +1,10 @@
 import { Router } from 'express';
 import { z } from 'zod';
-import { prisma } from '../db.js';
-import { ApiError, asyncHandler, parseId } from '../utils.js';
+import { all, findById, insert as dbInsert, update as dbUpdate, remove as dbRemove, saveDb } from '../lib/store.js';
+import { ApiError, asyncHandler, parseId } from '../lib/utils.js';
 import { requireAuth, requireRole } from '../middleware/auth.js';
 import { validate } from '../middleware/validate.js';
-import { cacheDel, PUBLIC_SITE_CACHE_KEY } from '../redis.js';
+import { cacheDel, PUBLIC_SITE_CACHE_KEY } from '../lib/cache.js';
 
 const router = Router();
 router.use(requireAuth);
@@ -27,8 +27,8 @@ function buildData(body) {
   if (body.percent !== undefined) data.percent = body.percent;
   if (body.courseId !== undefined) data.courseId = body.courseId || null;
   if (body.maxUses !== undefined) data.maxUses = body.maxUses || null;
-  if (body.startsAt !== undefined) data.startsAt = body.startsAt ? new Date(body.startsAt) : null;
-  if (body.expiresAt !== undefined) data.expiresAt = body.expiresAt ? new Date(body.expiresAt) : null;
+  if (body.startsAt !== undefined) data.startsAt = body.startsAt ? new Date(body.startsAt).toISOString() : null;
+  if (body.expiresAt !== undefined) data.expiresAt = body.expiresAt ? new Date(body.expiresAt).toISOString() : null;
   if (body.isActive !== undefined) data.isActive = body.isActive;
   return data;
 }
@@ -36,13 +36,16 @@ function buildData(body) {
 router.get(
   '/',
   asyncHandler(async (_req, res) => {
-    const discounts = await prisma.discount.findMany({
-      include: {
-        course: { select: { id: true, title: true } },
-        _count: { select: { leads: true } },
-      },
-      orderBy: { createdAt: 'desc' },
-    });
+    const discounts = [...all('discounts')]
+      .sort((a, b) => b.createdAt.localeCompare(a.createdAt))
+      .map((discount) => {
+        const course = discount.courseId ? findById('courses', discount.courseId) : null;
+        return {
+          ...discount,
+          course: course ? { id: course.id, title: course.title } : null,
+          _count: { leads: all('leads').filter((lead) => lead.discountId === discount.id).length },
+        };
+      });
     res.json({ discounts });
   }),
 );
@@ -52,8 +55,9 @@ router.post(
   requireRole('ADMIN'),
   validate(schema),
   asyncHandler(async (req, res) => {
-    const discount = await prisma.discount.create({ data: buildData(req.body) });
-    await cacheDel(PUBLIC_SITE_CACHE_KEY);
+    const discount = dbInsert('discounts', buildData(req.body));
+    await saveDb();
+    cacheDel(PUBLIC_SITE_CACHE_KEY);
     res.status(201).json({ discount });
   }),
 );
@@ -64,11 +68,12 @@ router.patch(
   validate(schema.partial()),
   asyncHandler(async (req, res) => {
     const id = parseId(req.params.id);
-    const existing = await prisma.discount.findUnique({ where: { id } });
+    const existing = findById('discounts', id);
     if (!existing) throw new ApiError(404, 'کد تخفیف یافت نشد');
 
-    const discount = await prisma.discount.update({ where: { id }, data: buildData(req.body) });
-    await cacheDel(PUBLIC_SITE_CACHE_KEY);
+    const discount = dbUpdate('discounts', id, buildData(req.body));
+    await saveDb();
+    cacheDel(PUBLIC_SITE_CACHE_KEY);
     res.json({ discount });
   }),
 );
@@ -78,8 +83,9 @@ router.delete(
   requireRole('ADMIN'),
   asyncHandler(async (req, res) => {
     const id = parseId(req.params.id);
-    await prisma.discount.delete({ where: { id } });
-    await cacheDel(PUBLIC_SITE_CACHE_KEY);
+    dbRemove('discounts', id);
+    await saveDb();
+    cacheDel(PUBLIC_SITE_CACHE_KEY);
     res.json({ ok: true });
   }),
 );

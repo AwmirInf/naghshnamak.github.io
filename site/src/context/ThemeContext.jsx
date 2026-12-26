@@ -5,10 +5,12 @@ const ThemeContext = createContext(null);
 export function ThemeProvider({ children }) {
   const [theme, setTheme] = useState(() => {
     try {
-      return localStorage.getItem('nn-site-theme') || 'light';
+      const stored = localStorage.getItem('nn-site-theme');
+      if (stored === 'dark' || stored === 'light') return stored;
     } catch {
-      return 'light';
+      /* ignore */
     }
+    return window.matchMedia?.('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
   });
 
   useEffect(() => {

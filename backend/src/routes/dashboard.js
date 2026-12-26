@@ -1,6 +1,6 @@
 import { Router } from 'express';
-import { prisma } from '../db.js';
-import { asyncHandler, finalPrice } from '../utils.js';
+import { all, findById } from '../lib/store.js';
+import { asyncHandler, finalPrice } from '../lib/utils.js';
 import { requireAuth } from '../middleware/auth.js';
 
 const router = Router();
@@ -9,48 +9,41 @@ router.use(requireAuth);
 router.get(
   '/',
   asyncHandler(async (_req, res) => {
-    const [
-      courses,
-      workshops,
-      departments,
-      users,
-      activeDiscounts,
-      leadsTotal,
-      leadsByStatusRaw,
-      recentLeads,
-      topCourses,
-      enrolledLeads,
-    ] = await Promise.all([
-      prisma.course.count({ where: { type: 'COURSE' } }),
-      prisma.course.count({ where: { type: 'WORKSHOP' } }),
-      prisma.department.count(),
-      prisma.user.count(),
-      prisma.discount.count({ where: { isActive: true } }),
-      prisma.lead.count(),
-      prisma.lead.groupBy({ by: ['status'], _count: { _all: true } }),
-      prisma.lead.findMany({
-        take: 6,
-        orderBy: { createdAt: 'desc' },
-        include: { course: { select: { title: true } } },
-      }),
-      prisma.course.findMany({
-        take: 5,
-        include: { _count: { select: { leads: true } } },
-        orderBy: { leads: { _count: 'desc' } },
-      }),
-      prisma.lead.findMany({
-        where: { status: 'ENROLLED' },
-        include: { course: { select: { price: true, discountPercent: true } } },
-      }),
-    ]);
+    const courses = all('courses').filter((course) => course.type === 'COURSE').length;
+    const workshops = all('courses').filter((course) => course.type === 'WORKSHOP').length;
+    const departments = all('departments').length;
+    const users = all('users').length;
+    const activeDiscounts = all('discounts').filter((discount) => discount.isActive).length;
+    const leadsTotal = all('leads').length;
 
     const leadsByStatus = { NEW: 0, CONTACTED: 0, ENROLLED: 0, REJECTED: 0 };
-    for (const row of leadsByStatusRaw) leadsByStatus[row.status] = row._count._all;
+    for (const lead of all('leads')) {
+      if (lead.status in leadsByStatus) leadsByStatus[lead.status] += 1;
+    }
 
-    const potentialRevenue = enrolledLeads.reduce(
-      (sum, lead) => sum + (lead.course ? finalPrice(lead.course.price, lead.course.discountPercent) : 0),
-      0,
-    );
+    const recentLeads = [...all('leads')]
+      .sort((a, b) => b.createdAt.localeCompare(a.createdAt))
+      .slice(0, 6)
+      .map((lead) => {
+        const course = lead.courseId ? findById('courses', lead.courseId) : null;
+        return { ...lead, course: course ? { title: course.title } : null };
+      });
+
+    const topCourses = [...all('courses')]
+      .map((course) => ({
+        id: course.id,
+        title: course.title,
+        leads: all('leads').filter((lead) => lead.courseId === course.id).length,
+      }))
+      .sort((a, b) => b.leads - a.leads)
+      .slice(0, 5);
+
+    const potentialRevenue = all('leads')
+      .filter((lead) => lead.status === 'ENROLLED')
+      .reduce((sum, lead) => {
+        const course = lead.courseId ? findById('courses', lead.courseId) : null;
+        return sum + (course ? finalPrice(course.price, course.discountPercent) : 0);
+      }, 0);
 
     res.json({
       counts: {
@@ -64,11 +57,7 @@ router.get(
       },
       leadsByStatus,
       recentLeads,
-      topCourses: topCourses.map((course) => ({
-        id: course.id,
-        title: course.title,
-        leads: course._count.leads,
-      })),
+      topCourses,
     });
   }),
 );

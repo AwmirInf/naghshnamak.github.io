@@ -3,6 +3,7 @@ import { NavLink, Outlet, useLocation } from 'react-router-dom';
 import { useAuth } from '../auth.jsx';
 import { useTheme } from '../theme.jsx';
 import Icon from './Icon.jsx';
+import squareLogoUrl from '../assets/logo-square.png';
 
 const NAV_ITEMS = [
   { to: '/', label: 'داشبورد', icon: 'dashboard', end: true },
@@ -45,7 +46,7 @@ export default function Layout() {
     <div className="app-shell">
       <aside className={`sidebar ${menuOpen ? 'sidebar-open' : ''}`}>
         <div className="sidebar-brand">
-          <div className="brand-mark">نقش</div>
+          <img className="brand-mark brand-logo" src={squareLogoUrl} alt="لوگوی آموزشگاه نقش و نمک" width={56} height={56} />
           <div>
             <strong>آموزشگاه نقش و نمک</strong>
             <span>پنل مدیریت</span>

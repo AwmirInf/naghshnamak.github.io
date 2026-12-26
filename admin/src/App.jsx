@@ -1,15 +1,18 @@
+import { lazy, Suspense } from 'react';
 import { Navigate, Route, Routes, useLocation } from 'react-router-dom';
 import { useAuth } from './auth.jsx';
 import Layout from './components/Layout.jsx';
-import LoginPage from './pages/LoginPage.jsx';
-import DashboardPage from './pages/DashboardPage.jsx';
-import CoursesPage from './pages/CoursesPage.jsx';
-import DepartmentsPage from './pages/DepartmentsPage.jsx';
-import LeadsPage from './pages/LeadsPage.jsx';
-import DiscountsPage from './pages/DiscountsPage.jsx';
-import UsersPage from './pages/UsersPage.jsx';
-import SettingsPage from './pages/SettingsPage.jsx';
-import AccountPage from './pages/AccountPage.jsx';
+
+// صفحات پنل تنبل لود می‌شن تا باندل اولیه (به‌خصوص صفحه ورود) کوچک و سریع باشه
+const LoginPage = lazy(() => import('./pages/LoginPage.jsx'));
+const DashboardPage = lazy(() => import('./pages/DashboardPage.jsx'));
+const CoursesPage = lazy(() => import('./pages/CoursesPage.jsx'));
+const DepartmentsPage = lazy(() => import('./pages/DepartmentsPage.jsx'));
+const LeadsPage = lazy(() => import('./pages/LeadsPage.jsx'));
+const DiscountsPage = lazy(() => import('./pages/DiscountsPage.jsx'));
+const UsersPage = lazy(() => import('./pages/UsersPage.jsx'));
+const SettingsPage = lazy(() => import('./pages/SettingsPage.jsx'));
+const AccountPage = lazy(() => import('./pages/AccountPage.jsx'));
 
 function Protected({ children, adminOnly = false }) {
   const { user, loading, isAdmin } = useAuth();
@@ -23,6 +26,7 @@ function Protected({ children, adminOnly = false }) {
 
 export default function App() {
   return (
+    <Suspense fallback={<div className="app-loading">در حال بارگذاری…</div>}>
     <Routes>
       <Route path="/login" element={<LoginPage />} />
       <Route
@@ -51,5 +55,6 @@ export default function App() {
         <Route path="*" element={<Navigate to="/" replace />} />
       </Route>
     </Routes>
+    </Suspense>
   );
 }

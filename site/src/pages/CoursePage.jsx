@@ -1,13 +1,13 @@
 import { useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
-import { fetchCourse, imageUrl } from '../api.js';
+import { fetchCourse, imageUrl } from '../lib/api.js';
 import { useSiteData } from '../context/SiteDataContext.jsx';
 import { courseDetails } from '../data/content.js';
-import { formatNumber } from '../format.js';
-import PriceTag from '../components/PriceTag.jsx';
-import LeadForm from '../components/LeadForm.jsx';
-import CourseCard from '../components/CourseCard.jsx';
-import SectionTitle from '../components/SectionTitle.jsx';
+import { formatNumber } from '../lib/format.js';
+import PriceTag from '../components/ui/PriceTag.jsx';
+import LeadForm from '../components/forms/LeadForm.jsx';
+import CourseCard from '../components/ui/CourseCard.jsx';
+import SectionTitle from '../components/ui/SectionTitle.jsx';
 import NotFoundPage from './NotFoundPage.jsx';
 
 export default function CoursePage() {
@@ -85,7 +85,7 @@ export default function CoursePage() {
           <div className="course-hero-grid">
             <div className="course-hero-media">
               {course.image ? (
-                <img src={imageUrl(course.image)} alt={course.title} />
+                <img src={imageUrl(course.image)} alt={course.title} fetchPriority="high" decoding="async" />
               ) : (
                 <div className="media-fallback">نقش و نمک</div>
               )}

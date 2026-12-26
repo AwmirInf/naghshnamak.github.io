@@ -1,12 +1,12 @@
 import { Link } from 'react-router-dom';
 import { useSiteData } from '../context/SiteDataContext.jsx';
-import { imageUrl } from '../api.js';
-import { formatNumber } from '../format.js';
-import Reveal from '../components/Reveal.jsx';
-import SectionTitle from '../components/SectionTitle.jsx';
-import DepartmentCard from '../components/DepartmentCard.jsx';
-import CourseCard from '../components/CourseCard.jsx';
-import LeadForm from '../components/LeadForm.jsx';
+import { imageUrl } from '../lib/api.js';
+import { formatNumber } from '../lib/format.js';
+import Reveal from '../components/ui/Reveal.jsx';
+import SectionTitle from '../components/ui/SectionTitle.jsx';
+import DepartmentCard from '../components/ui/DepartmentCard.jsx';
+import CourseCard from '../components/ui/CourseCard.jsx';
+import LeadForm from '../components/forms/LeadForm.jsx';
 
 const FEATURES = [
   { icon: '✂', title: 'استادان متخصص', text: 'آموزش توسط مدرسان باتجربه صنعت و هنر با رویکرد کاربردی.' },
@@ -69,7 +69,7 @@ export default function HomePage() {
 
           <div className="hero-visual">
             <div className="hero-frame">
-              <img src={imageUrl('atelier.jpg')} alt="کارگاه آموزشگاه نقش و نمک" />
+              <img src={imageUrl('atelier.jpg')} alt="کارگاه آموزشگاه نقش و نمک" fetchPriority="high" decoding="async" />
             </div>
             <div className="float-card float-card-top">
               <span className="float-icon">✦</span>

@@ -2,8 +2,8 @@ import { Router } from 'express';
 import bcrypt from 'bcryptjs';
 import rateLimit from 'express-rate-limit';
 import { z } from 'zod';
-import { prisma } from '../db.js';
-import { ApiError, asyncHandler } from '../utils.js';
+import { findById, findOne, update as dbUpdate, saveDb } from '../lib/store.js';
+import { ApiError, asyncHandler } from '../lib/utils.js';
 import { signToken, requireAuth, revokeToken } from '../middleware/auth.js';
 import { validate } from '../middleware/validate.js';
 
@@ -32,7 +32,7 @@ router.post(
   validate(loginSchema),
   asyncHandler(async (req, res) => {
     const { email, password } = req.body;
-    const user = await prisma.user.findUnique({ where: { email } });
+    const user = findOne('users', (row) => row.email === email);
     if (!user || !user.isActive) throw new ApiError(401, 'ایمیل یا رمز عبور اشتباه است');
 
     const ok = await bcrypt.compare(password, user.passwordHash);
@@ -68,12 +68,13 @@ router.patch(
   requireAuth,
   validate(passwordSchema),
   asyncHandler(async (req, res) => {
-    const user = await prisma.user.findUnique({ where: { id: req.user.id } });
+    const user = findById('users', req.user.id);
     const ok = await bcrypt.compare(req.body.currentPassword, user.passwordHash);
     if (!ok) throw new ApiError(400, 'رمز فعلی اشتباه است');
 
     const passwordHash = await bcrypt.hash(req.body.newPassword, 10);
-    await prisma.user.update({ where: { id: user.id }, data: { passwordHash } });
+    dbUpdate('users', user.id, { passwordHash });
+    await saveDb();
     res.json({ ok: true });
   }),
 );

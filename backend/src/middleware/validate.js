@@ -1,4 +1,4 @@
-import { ApiError } from '../utils.js';
+import { ApiError } from '../lib/utils.js';
 
 export function validate(schema, source = 'body') {
   return (req, _res, next) => {

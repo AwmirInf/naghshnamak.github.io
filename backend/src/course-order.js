@@ -1,25 +1,17 @@
+import { all, saveDb } from './lib/store.js';
+
 /**
- * شماره‌گذاری مجدد ترتیب دوره‌ها و ورکشاپ‌ها از ۱ تا N بر اساس ترتیب فعلی.
- * ترتیب فعلی: sortOrder صعودی و در صورت تساوی، id نزولی (جدیدتر بالاتر).
+ * نرمال‌سازی sortOrder دوره‌ها: برای هر نوع، ترتیب ۱ تا N بر اساس sortOrder فعلی و id نزولی.
+ * در پایان کل دیتابیس ذخیره می‌شود، پس صدازدهنده لازم نیست جداگانه saveDb صدا بزند.
  */
-export async function normalizeCourseOrder(prisma, types = ['COURSE', 'WORKSHOP']) {
+export async function normalizeCourseOrder(types = ['COURSE', 'WORKSHOP']) {
   for (const type of types) {
-    const items = await prisma.course.findMany({
-      where: { type },
-      orderBy: [{ sortOrder: 'asc' }, { id: 'desc' }],
-      select: { id: true, sortOrder: true },
+    const items = all('courses')
+      .filter((course) => course.type === type)
+      .sort((a, b) => a.sortOrder - b.sortOrder || b.id - a.id);
+    items.forEach((item, index) => {
+      item.sortOrder = index + 1;
     });
-
-    const updates = items
-      .map((item, index) => ({ id: item.id, sortOrder: index + 1, previous: item.sortOrder }))
-      .filter((item) => item.previous !== item.sortOrder);
-
-    if (!updates.length) continue;
-
-    await prisma.$transaction(
-      updates.map((item) =>
-        prisma.course.update({ where: { id: item.id }, data: { sortOrder: item.sortOrder } }),
-      ),
-    );
   }
+  await saveDb();
 }

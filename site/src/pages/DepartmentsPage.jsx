@@ -1,6 +1,6 @@
 import { useSiteData } from '../context/SiteDataContext.jsx';
-import PageHero from '../components/PageHero.jsx';
-import DepartmentCard from '../components/DepartmentCard.jsx';
+import PageHero from '../components/ui/PageHero.jsx';
+import DepartmentCard from '../components/ui/DepartmentCard.jsx';
 
 export default function DepartmentsPage() {
   const { departments, courses, workshops, loading, error, reload } = useSiteData();

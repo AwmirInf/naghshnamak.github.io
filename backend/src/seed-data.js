@@ -1,11 +1,5 @@
-import bcrypt from 'bcryptjs';
-import { PrismaClient } from '@prisma/client';
-import { curriculumBySlug } from './curriculum.js';
-import { normalizeCourseOrder } from '../src/course-order.js';
-
-const prisma = new PrismaClient();
-
-const settings = {
+// داده اولیه دیتابیس JSON — هنگام اولین اجرا (نبودن فایل db.json) روی استور نوشته می‌شوند.
+export const seedSettings = {
   site_name: 'آموزشگاه فنی و حرفه‌ای نقش و نمک',
   site_slogan: 'نقشی بر تن، نمکی بر جان',
   site_description:
@@ -20,7 +14,7 @@ const settings = {
   footer_text: 'تمامی حقوق برای آموزشگاه نقش و نمک محفوظ است.',
 };
 
-const departments = [
+export const seedDepartments = [
   {
     slug: 'pooshak',
     title: 'پوشاک',
@@ -44,7 +38,7 @@ const departments = [
   },
 ];
 
-const courses = [
+export const seedCourses = [
   // پوشاک
   {
     slug: 'nazok-doozi',
@@ -220,7 +214,7 @@ const courses = [
   },
 ];
 
-const discounts = [
+export const seedDiscounts = [
   {
     code: 'NAGHSH10',
     title: 'تخفیف ۱۰٪ ثبت‌نام آنلاین',
@@ -229,73 +223,3 @@ const discounts = [
   },
 ];
 
-async function main() {
-  for (const [key, value] of Object.entries(settings)) {
-    await prisma.setting.upsert({ where: { key }, create: { key, value }, update: {} });
-  }
-
-  const departmentIds = {};
-  for (const department of departments) {
-    const row = await prisma.department.upsert({
-      where: { slug: department.slug },
-      create: department,
-      update: { title: department.title, image: department.image, sortOrder: department.sortOrder },
-    });
-    departmentIds[department.slug] = row.id;
-  }
-
-  for (const { departmentSlug, ...course } of courses) {
-    const curriculum = curriculumBySlug[course.slug] || [];
-    const existing = await prisma.course.findUnique({ where: { slug: course.slug } });
-
-    if (!existing) {
-      await prisma.course.create({
-        data: { ...course, departmentId: departmentIds[departmentSlug], curriculum },
-      });
-      continue;
-    }
-
-    const data = { departmentId: departmentIds[departmentSlug] };
-    const currentCurriculum = Array.isArray(existing.curriculum) ? existing.curriculum : [];
-    if (currentCurriculum.length === 0 && curriculum.length > 0) {
-      data.curriculum = curriculum;
-    }
-    await prisma.course.update({ where: { id: existing.id }, data });
-  }
-
-  await normalizeCourseOrder(prisma);
-
-  for (const discount of discounts) {
-    await prisma.discount.upsert({
-      where: { code: discount.code },
-      create: discount,
-      update: {},
-    });
-  }
-
-  const adminEmail = process.env.ADMIN_EMAIL || 'admin@naghshnamak.ir';
-  const adminPassword = process.env.ADMIN_PASSWORD || 'Admin@12345';
-  const existingAdmin = await prisma.user.findUnique({ where: { email: adminEmail } });
-  if (!existingAdmin) {
-    await prisma.user.create({
-      data: {
-        name: 'مدیر آموزشگاه',
-        email: adminEmail,
-        role: 'ADMIN',
-        passwordHash: await bcrypt.hash(adminPassword, 10),
-      },
-    });
-    console.log(`[seed] admin user created: ${adminEmail}`);
-  } else {
-    console.log(`[seed] admin user already exists: ${adminEmail}`);
-  }
-
-  console.log('[seed] done');
-}
-
-main()
-  .catch((err) => {
-    console.error(err);
-    process.exitCode = 1;
-  })
-  .finally(() => prisma.$disconnect());

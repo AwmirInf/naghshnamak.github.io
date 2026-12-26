@@ -1,42 +1,36 @@
 import { Router } from 'express';
 import bcrypt from 'bcryptjs';
 import { z } from 'zod';
-import { prisma } from '../db.js';
-import { ApiError, asyncHandler, parseId } from '../utils.js';
+import { all, findById, insert as dbInsert, update as dbUpdate, remove as dbRemove, saveDb } from '../lib/store.js';
+import { ApiError, asyncHandler, parseId } from '../lib/utils.js';
 import { requireAuth, requireRole } from '../middleware/auth.js';
 import { validate } from '../middleware/validate.js';
 
 const router = Router();
 router.use(requireAuth, requireRole('ADMIN'));
 
-const userSelect = {
-  id: true,
-  name: true,
-  email: true,
-  phone: true,
-  role: true,
-  isActive: true,
-  createdAt: true,
-  _count: { select: { assignedLeads: true } },
-};
+function publicUser(user) {
+  const { passwordHash, ...rest } = user;
+  return {
+    ...rest,
+    _count: { assignedLeads: all('leads').filter((lead) => lead.assignedToId === user.id).length },
+  };
+}
 
 router.get(
   '/',
   asyncHandler(async (req, res) => {
-    const q = String(req.query.q || '').trim();
-    const users = await prisma.user.findMany({
-      where: q
-        ? {
-            OR: [
-              { name: { contains: q, mode: 'insensitive' } },
-              { email: { contains: q, mode: 'insensitive' } },
-              { phone: { contains: q } },
-            ],
-          }
-        : undefined,
-      select: userSelect,
-      orderBy: { createdAt: 'desc' },
-    });
+    const q = String(req.query.q || '').trim().toLowerCase();
+    const users = all('users')
+      .filter(
+        (user) =>
+          !q ||
+          user.name.toLowerCase().includes(q) ||
+          user.email.toLowerCase().includes(q) ||
+          (user.phone || '').includes(q),
+      )
+      .sort((a, b) => b.createdAt.localeCompare(a.createdAt))
+      .map(publicUser);
     res.json({ users });
   }),
 );
@@ -68,15 +62,13 @@ router.post(
   validate(createSchema),
   asyncHandler(async (req, res) => {
     const { password, ...data } = req.body;
-    const user = await prisma.user.create({
-      data: {
-        ...data,
-        phone: data.phone || null,
-        passwordHash: await bcrypt.hash(password, 10),
-      },
-      select: userSelect,
+    const created = dbInsert('users', {
+      ...data,
+      phone: data.phone || null,
+      passwordHash: await bcrypt.hash(password, 10),
     });
-    res.status(201).json({ user });
+    await saveDb();
+    res.status(201).json({ user: publicUser(created) });
   }),
 );
 
@@ -91,16 +83,13 @@ router.patch(
       throw new ApiError(400, 'نمی‌توانید دسترسی حساب خودتان را محدود کنید');
     }
 
-    const user = await prisma.user.update({
-      where: { id },
-      data: {
-        ...data,
-        phone: data.phone || null,
-        ...(password ? { passwordHash: await bcrypt.hash(password, 10) } : {}),
-      },
-      select: userSelect,
+    const updated = dbUpdate('users', id, {
+      ...data,
+      phone: data.phone || null,
+      ...(password ? { passwordHash: await bcrypt.hash(password, 10) } : {}),
     });
-    res.json({ user });
+    await saveDb();
+    res.json({ user: publicUser(updated) });
   }),
 );
 
@@ -110,15 +99,16 @@ router.delete(
     const id = parseId(req.params.id);
     if (id === req.user.id) throw new ApiError(400, 'نمی‌توانید حساب خودتان را حذف کنید');
 
-    const target = await prisma.user.findUnique({ where: { id } });
+    const target = findById('users', id);
     if (!target) throw new ApiError(404, 'کاربر یافت نشد');
 
     if (target.role === 'ADMIN') {
-      const admins = await prisma.user.count({ where: { role: 'ADMIN', isActive: true } });
+      const admins = all('users').filter((user) => user.role === 'ADMIN' && user.isActive).length;
       if (admins <= 1) throw new ApiError(400, 'حداقل یک مدیر فعال باید باقی بماند');
     }
 
-    await prisma.user.delete({ where: { id } });
+    dbRemove('users', id);
+    await saveDb();
     res.json({ ok: true });
   }),
 );

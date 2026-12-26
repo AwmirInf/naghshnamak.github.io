@@ -1,30 +1,21 @@
 import { Link } from 'react-router-dom';
-import { useSiteData } from '../context/SiteDataContext.jsx';
+import { useSiteData } from '../../context/SiteDataContext.jsx';
+import { buildSocials } from '../../lib/socials.js';
+import { SocialIcon } from '../ui/SocialIcons.jsx';
+import logoUrl from '../../assets/logo-square.png';
 
 export default function Footer() {
   const { settings, departments } = useSiteData();
   const year = new Intl.DateTimeFormat('fa-IR', { year: 'numeric' }).format(new Date());
 
-  const socials = [
-    settings.instagram && {
-      href: settings.instagram.startsWith('http') ? settings.instagram : `https://instagram.com/${settings.instagram.replace(/^@/, '')}`,
-      label: 'اینستاگرام',
-      icon: '◎',
-    },
-    settings.telegram && {
-      href: settings.telegram.startsWith('http') ? settings.telegram : `https://t.me/${settings.telegram.replace(/^@/, '')}`,
-      label: 'تلگرام',
-      icon: '✈',
-    },
-    settings.whatsapp && { href: `https://wa.me/${settings.whatsapp.replace(/\D/g, '')}`, label: 'واتساپ', icon: '✆' },
-  ].filter(Boolean);
+  const socials = buildSocials(settings);
 
   return (
     <footer className="site-footer">
       <div className="container footer-grid">
         <div className="footer-brand">
           <Link to="/" className="brand brand-light">
-            <span className="brand-mark">نقش</span>
+            <img className="brand-mark brand-logo" src={logoUrl} alt="" />
             <span className="brand-text">
               <strong>نقش و نمک</strong>
               <small>آموزشگاه فنی و حرفه‌ای</small>
@@ -37,8 +28,8 @@ export default function Footer() {
           {socials.length ? (
             <div className="social-row">
               {socials.map((item) => (
-                <a key={item.label} href={item.href} target="_blank" rel="noreferrer" className="social-btn" aria-label={item.label}>
-                  <span>{item.icon}</span>
+                <a key={item.key} href={item.href} target="_blank" rel="noreferrer" className={`social-btn social-btn--${item.key}`} aria-label={item.label}>
+                  <SocialIcon name={item.key} />
                   {item.label}
                 </a>
               ))}

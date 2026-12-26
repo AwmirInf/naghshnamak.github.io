@@ -1,10 +1,10 @@
 import { Router } from 'express';
 import { z } from 'zod';
-import { prisma } from '../db.js';
-import { ApiError, asyncHandler, parseId, slugify } from '../utils.js';
+import { all, findById, insert as dbInsert, update as dbUpdate, remove as dbRemove, saveDb } from '../lib/store.js';
+import { ApiError, asyncHandler, parseId, slugify } from '../lib/utils.js';
 import { requireAuth, requireRole } from '../middleware/auth.js';
 import { validate } from '../middleware/validate.js';
-import { cacheDel, PUBLIC_SITE_CACHE_KEY } from '../redis.js';
+import { cacheDel, PUBLIC_SITE_CACHE_KEY } from '../lib/cache.js';
 
 const router = Router();
 router.use(requireAuth);
@@ -30,10 +30,14 @@ function normalize(body) {
 router.get(
   '/',
   asyncHandler(async (_req, res) => {
-    const departments = await prisma.department.findMany({
-      orderBy: [{ sortOrder: 'asc' }, { id: 'asc' }],
-      include: { _count: { select: { courses: true } } },
-    });
+    const departments = [...all('departments')]
+      .sort((a, b) => a.sortOrder - b.sortOrder || a.id - b.id)
+      .map((department) => ({
+        ...department,
+        _count: {
+          courses: all('courses').filter((course) => course.departmentId === department.id).length,
+        },
+      }));
     res.json({ departments });
   }),
 );
@@ -43,8 +47,9 @@ router.post(
   requireRole('ADMIN'),
   validate(schema),
   asyncHandler(async (req, res) => {
-    const department = await prisma.department.create({ data: normalize(req.body) });
-    await cacheDel(PUBLIC_SITE_CACHE_KEY);
+    const department = dbInsert('departments', normalize(req.body));
+    await saveDb();
+    cacheDel(PUBLIC_SITE_CACHE_KEY);
     res.status(201).json({ department });
   }),
 );
@@ -55,7 +60,7 @@ router.patch(
   validate(schema.partial()),
   asyncHandler(async (req, res) => {
     const id = parseId(req.params.id);
-    const existing = await prisma.department.findUnique({ where: { id } });
+    const existing = findById('departments', id);
     if (!existing) throw new ApiError(404, 'دپارتمان یافت نشد');
 
     const data = { ...req.body };
@@ -63,8 +68,9 @@ router.patch(
     if (data.description !== undefined) data.description = data.description || null;
     if (data.image !== undefined) data.image = data.image || null;
 
-    const department = await prisma.department.update({ where: { id }, data });
-    await cacheDel(PUBLIC_SITE_CACHE_KEY);
+    const department = dbUpdate('departments', id, data);
+    await saveDb();
+    cacheDel(PUBLIC_SITE_CACHE_KEY);
     res.json({ department });
   }),
 );
@@ -74,8 +80,9 @@ router.delete(
   requireRole('ADMIN'),
   asyncHandler(async (req, res) => {
     const id = parseId(req.params.id);
-    await prisma.department.delete({ where: { id } });
-    await cacheDel(PUBLIC_SITE_CACHE_KEY);
+    dbRemove('departments', id);
+    await saveDb();
+    cacheDel(PUBLIC_SITE_CACHE_KEY);
     res.json({ ok: true });
   }),
 );

@@ -1,9 +1,9 @@
 import { Link, useParams } from 'react-router-dom';
-import { imageUrl } from '../api.js';
+import { imageUrl } from '../lib/api.js';
 import { useSiteData } from '../context/SiteDataContext.jsx';
 import { departmentDetails } from '../data/content.js';
-import SectionTitle from '../components/SectionTitle.jsx';
-import CourseCard from '../components/CourseCard.jsx';
+import SectionTitle from '../components/ui/SectionTitle.jsx';
+import CourseCard from '../components/ui/CourseCard.jsx';
 import NotFoundPage from './NotFoundPage.jsx';
 
 export default function DepartmentPage() {
@@ -53,7 +53,7 @@ export default function DepartmentPage() {
           </div>
           <div className="department-hero-media">
             {department.image ? (
-              <img src={imageUrl(department.image)} alt={department.title} />
+              <img src={imageUrl(department.image)} alt={department.title} fetchPriority="high" decoding="async" />
             ) : (
               <div className="media-fallback">نقش و نمک</div>
             )}

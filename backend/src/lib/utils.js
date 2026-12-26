@@ -26,6 +26,21 @@ export function slugify(value) {
     .replace(/^-|-$/g, '');
 }
 
+export function toLatinDigits(value) {
+  return String(value ?? '')
+    .replace(/[۰-۹]/g, (digit) => String('۰۱۲۳۴۵۶۷۸۹'.indexOf(digit)))
+    .replace(/[٠-٩]/g, (digit) => String('٠١٢٣٤٥٦٧٨٩'.indexOf(digit)));
+}
+
+// شماره موبایل ایران به فرم یکتا برمی‌گرده: 09xxxxxxxxx (لاتین، بدون فاصله و کد کشور)
+export function normalizePhone(value) {
+  let digits = toLatinDigits(value).replace(/\D/g, '');
+  if (digits.startsWith('0098')) digits = digits.slice(2);
+  if (digits.startsWith('98') && digits.length === 12) digits = digits.slice(2);
+  if (digits.length === 10 && digits.startsWith('9')) digits = `0${digits}`;
+  return digits;
+}
+
 export function finalPrice(price, discountPercent) {
   const base = Number(price) || 0;
   const percent = Math.min(Math.max(Number(discountPercent) || 0, 0), 100);
