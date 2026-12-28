@@ -1,3 +1,4 @@
+import { Percent } from 'lucide-react';
 import { useSiteData } from '../context/SiteDataContext.jsx';
 import PageHero from '../components/ui/PageHero.jsx';
 import CourseCard from '../components/ui/CourseCard.jsx';
@@ -34,7 +35,9 @@ export default function DiscountsPage() {
             </div>
           ) : discounted.length === 0 ? (
             <div className="empty-state">
-              <span className="empty-icon">٪</span>
+              <span className="empty-icon">
+                <Percent size={28} strokeWidth={1.6} aria-hidden="true" />
+              </span>
               <h3>فعلاً تخفیف ویژه‌ای فعال نیست</h3>
               <p>به‌زودی دوره‌ها و ورکشاپ‌های دارای تخفیف در این بخش نمایش داده می‌شوند.</p>
             </div>

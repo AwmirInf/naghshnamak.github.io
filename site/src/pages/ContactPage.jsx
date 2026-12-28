@@ -1,3 +1,4 @@
+import { Clock, Mail, MapPin, Phone } from 'lucide-react';
 import { useSiteData } from '../context/SiteDataContext.jsx';
 import { buildSocials } from '../lib/socials.js';
 import { SocialIcon } from '../components/ui/SocialIcons.jsx';
@@ -10,14 +11,14 @@ export default function ContactPage() {
 
   const contactItems = [
     settings.phone && {
-      icon: '☎',
+      Icon: Phone,
       label: 'تلفن',
       value: settings.phone,
       href: `tel:${settings.phone.replace(/\s/g, '')}`,
     },
-    settings.email && { icon: '✉', label: 'ایمیل', value: settings.email, href: `mailto:${settings.email}` },
-    settings.address && { icon: '⌖', label: 'آدرس', value: settings.address },
-    settings.work_hours && { icon: '⏰', label: 'ساعات کاری', value: settings.work_hours },
+    settings.email && { Icon: Mail, label: 'ایمیل', value: settings.email, href: `mailto:${settings.email}` },
+    settings.address && { Icon: MapPin, label: 'آدرس', value: settings.address },
+    settings.work_hours && { Icon: Clock, label: 'ساعات کاری', value: settings.work_hours },
   ].filter(Boolean);
 
   const socials = buildSocials(settings);
@@ -35,21 +36,26 @@ export default function ContactPage() {
           <div className="contact-info">
             {contactItems.length ? (
               <div className="contact-cards">
-                {contactItems.map((item) => (
-                  <div className="contact-card" key={item.label}>
-                    <span className="contact-icon">{item.icon}</span>
-                    <div>
-                      <span>{item.label}</span>
-                      {item.href ? (
-                        <a href={item.href} dir={item.label === 'تلفن' || item.label === 'ایمیل' ? 'ltr' : undefined}>
-                          {item.value}
-                        </a>
-                      ) : (
-                        <strong>{item.value}</strong>
-                      )}
+                {contactItems.map((item) => {
+                  const Icon = item.Icon;
+                  return (
+                    <div className="contact-card" key={item.label}>
+                      <span className="contact-icon">
+                        <Icon size={19} strokeWidth={1.7} aria-hidden="true" />
+                      </span>
+                      <div>
+                        <span>{item.label}</span>
+                        {item.href ? (
+                          <a href={item.href} dir={item.label === 'تلفن' || item.label === 'ایمیل' ? 'ltr' : undefined}>
+                            {item.value}
+                          </a>
+                        ) : (
+                          <strong>{item.value}</strong>
+                        )}
+                      </div>
                     </div>
-                  </div>
-                ))}
+                  );
+                })}
               </div>
             ) : (
               <div className="notice">

@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
+import { ChevronDown } from 'lucide-react';
 import { fetchCourse, imageUrl } from '../lib/api.js';
 import { useSiteData } from '../context/SiteDataContext.jsx';
 import { courseDetails } from '../data/content.js';
@@ -188,7 +189,7 @@ export default function CoursePage() {
                             {group.title}
                           </span>
                           <span className="curriculum-chevron" aria-hidden="true">
-                            ▾
+                            <ChevronDown size={17} strokeWidth={1.8} />
                           </span>
                         </button>
                         <div className="curriculum-body">

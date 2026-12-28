@@ -1,4 +1,5 @@
 import { useMemo, useState } from 'react';
+import { Search } from 'lucide-react';
 import { useSiteData } from '../context/SiteDataContext.jsx';
 import PageHero from '../components/ui/PageHero.jsx';
 import CourseCard from '../components/ui/CourseCard.jsx';
@@ -42,7 +43,7 @@ export default function CoursesPage({ type = 'COURSE' }) {
         <div className="container">
           <div className="toolbar">
             <div className="search-field">
-              <span aria-hidden="true">⌕</span>
+              <Search size={18} strokeWidth={1.7} aria-hidden="true" />
               <input
                 value={search}
                 onChange={(event) => setSearch(event.target.value)}
@@ -88,7 +89,9 @@ export default function CoursesPage({ type = 'COURSE' }) {
             </div>
           ) : filtered.length === 0 ? (
             <div className="empty-state">
-              <span className="empty-icon">✦</span>
+              <span className="empty-icon">
+                <Search size={24} strokeWidth={1.6} aria-hidden="true" />
+              </span>
               <h3>موردی پیدا نشد</h3>
               <p>فیلترها را تغییر دهید یا عبارت دیگری جستجو کنید.</p>
             </div>

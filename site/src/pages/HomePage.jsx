@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom';
+import { Award, Building2, Hammer, Percent, Scissors, TrendingUp } from 'lucide-react';
 import { useSiteData } from '../context/SiteDataContext.jsx';
 import { imageUrl } from '../lib/api.js';
 import { formatNumber } from '../lib/format.js';
@@ -9,10 +10,10 @@ import CourseCard from '../components/ui/CourseCard.jsx';
 import LeadForm from '../components/forms/LeadForm.jsx';
 
 const FEATURES = [
-  { icon: '✂', title: 'استادان متخصص', text: 'آموزش توسط مدرسان باتجربه صنعت و هنر با رویکرد کاربردی.' },
-  { icon: '⚒', title: 'کارگاه عملی', text: 'تمرین واقعی روی پروژه و متریال، در فضای کارگاهی آموزشگاه.' },
-  { icon: '✦', title: 'مدرک معتبر', text: 'آمادگی و معرفی برای آزمونهای فنی و حرفه‌ای و ارائه مدرک.' },
-  { icon: '↗', title: 'مسیر بازار کار', text: 'پشتیبانی هنرجویان، شخصی‌دوزی و آمادگی ورود به کسب‌وکار.' },
+  { Icon: Scissors, title: 'استادان متخصص', text: 'آموزش توسط مدرسان باتجربه صنعت و هنر با رویکرد کاربردی.' },
+  { Icon: Hammer, title: 'کارگاه عملی', text: 'تمرین واقعی روی پروژه و متریال، در فضای کارگاهی آموزشگاه.' },
+  { Icon: Award, title: 'مدرک معتبر', text: 'آمادگی و معرفی برای آزمونهای فنی و حرفه‌ای و ارائه مدرک.' },
+  { Icon: TrendingUp, title: 'مسیر بازار کار', text: 'پشتیبانی هنرجویان، شخصی‌دوزی و آمادگی ورود به کسب‌وکار.' },
 ];
 
 function SkeletonGrid({ count = 3 }) {
@@ -42,7 +43,7 @@ export default function HomePage() {
       <section className="hero">
         <div className="container hero-grid">
           <div className="hero-copy">
-            <span className="hero-badge">✦ مرکز تخصصی مهارت‌های هنری و کاربردی</span>
+            <span className="hero-badge">مرکز تخصصی مهارت‌های هنری و کاربردی</span>
             <h1>
               آموزشگاه فنی و حرفه‌ای
               <span className="text-gradient"> نقش و نمک</span>
@@ -72,14 +73,18 @@ export default function HomePage() {
               <img src={imageUrl('atelier.jpg')} alt="کارگاه آموزشگاه نقش و نمک" fetchPriority="high" decoding="async" />
             </div>
             <Link to="/departments" className="float-card float-card-top" aria-label="مشاهده دپارتمان‌های آموزشی">
-              <span className="float-icon">✦</span>
+              <span className="float-icon">
+                <Building2 size={18} strokeWidth={1.7} aria-hidden="true" />
+              </span>
               <div>
                 <strong>۳ دپارتمان تخصصی</strong>
                 <small>پوشاک، صنایع غذایی، صنایع دستی</small>
               </div>
             </Link>
             <Link to="/discounts" className="float-card float-card-bottom" aria-label="مشاهده دوره‌های دارای تخفیف ویژه">
-              <span className="float-icon">٪</span>
+              <span className="float-icon">
+                <Percent size={18} strokeWidth={1.7} aria-hidden="true" />
+              </span>
               <div>
                 <strong>تخفیف‌های ویژه</strong>
                 <small>قیمت‌های به‌روز از پنل مدیریت</small>
@@ -198,13 +203,18 @@ export default function HomePage() {
         <div className="container">
           <SectionTitle eyebrow="چرا نقش و نمک؟" title="تجربه‌ای متفاوت از یادگیری" subtitle="از اولین جلسه تا ورود به بازار، همراه شما هستیم." />
           <div className="feature-grid">
-            {FEATURES.map((feature, index) => (
-              <Reveal key={feature.title} className="feature-card" delay={index * 70}>
-                <span className="feature-icon">{feature.icon}</span>
-                <h3>{feature.title}</h3>
-                <p>{feature.text}</p>
-              </Reveal>
-            ))}
+            {FEATURES.map((feature, index) => {
+              const Icon = feature.Icon;
+              return (
+                <Reveal key={feature.title} className="feature-card" delay={index * 70}>
+                  <span className="feature-icon">
+                    <Icon size={22} strokeWidth={1.7} aria-hidden="true" />
+                  </span>
+                  <h3>{feature.title}</h3>
+                  <p>{feature.text}</p>
+                </Reveal>
+              );
+            })}
           </div>
         </div>
       </section>
