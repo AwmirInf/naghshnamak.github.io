@@ -4,7 +4,7 @@ FROM node:20-alpine AS site-build
 WORKDIR /app
 
 COPY site/package*.json ./
-RUN npm ci --no-audit --no-fund
+RUN npm install --no-audit --no-fund
 
 COPY site/ ./
 RUN npm run build
@@ -15,7 +15,7 @@ FROM node:20-alpine AS admin-build
 WORKDIR /app
 
 COPY admin/package*.json ./
-RUN npm ci --no-audit --no-fund
+RUN npm install --no-audit --no-fund
 
 COPY admin/ ./
 ENV VITE_BASE=/admin/
@@ -27,7 +27,7 @@ FROM node:20-alpine AS production
 WORKDIR /app/backend
 
 COPY backend/package*.json ./
-RUN npm ci --omit=dev --no-audit --no-fund
+RUN npm install --omit=dev --no-audit --no-fund
 
 COPY backend/src ./src
 
