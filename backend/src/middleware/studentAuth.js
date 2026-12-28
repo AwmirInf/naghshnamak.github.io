@@ -48,11 +48,13 @@ export const requireStudent = asyncHandler(async (req, _res, next) => {
 // برای مسیرهای عمومی (مثل ثبت درخواست): اگر هدر معتبر دانشجویی بود وصلش می‌کنه، وگرنه بی‌صدا رد می‌شه
 export function optionalStudent(req, _res, next) {
   const payload = verifyStudentToken(req);
-  const isDenied = payload.jti ? cacheGet(`jwt:deny:${payload.jti}`) : false;
-  if (payload && !isDenied) {
-    const student = findById('students', Number(payload.sub));
-    if (student) {
-      req.student = { id: student.id, fullName: student.fullName, phone: student.phone, email: student.email };
+  if (payload) {
+    const isDenied = payload.jti ? cacheGet(`jwt:deny:${payload.jti}`) : false;
+    if (!isDenied) {
+      const student = findById('students', Number(payload.sub));
+      if (student) {
+        req.student = { id: student.id, fullName: student.fullName, phone: student.phone, email: student.email };
+      }
     }
   }
   next();

@@ -11,6 +11,7 @@ import { StudentAuthProvider } from './context/StudentAuthContext';
 const DepartmentsPage = lazy(() => import('./pages/DepartmentsPage.jsx'));
 const DepartmentPage = lazy(() => import('./pages/DepartmentPage.jsx'));
 const CoursesPage = lazy(() => import('./pages/CoursesPage.jsx'));
+const DiscountsPage = lazy(() => import('./pages/DiscountsPage.jsx'));
 const CoursePage = lazy(() => import('./pages/CoursePage.jsx'));
 const ContactPage = lazy(() => import('./pages/ContactPage.jsx'));
 const NotFoundPage = lazy(() => import('./pages/NotFoundPage.jsx'));
@@ -31,6 +32,7 @@ export default function App() {
             <Route path="departments" element={<DepartmentsPage />} />
             <Route path="department/:slug" element={<DepartmentPage />} />
             <Route path="courses" element={<CoursesPage />} />
+            <Route path="discounts" element={<DiscountsPage />} />
             <Route path="workshops" element={<CoursesPage type="WORKSHOP" />} />
             <Route path="course/:slug" element={<CoursePage />} />
             <Route path="contact" element={<ContactPage />} />

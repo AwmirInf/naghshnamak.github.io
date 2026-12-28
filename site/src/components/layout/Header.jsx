@@ -116,6 +116,7 @@ export default function Header() {
             {isDark ? <Sun size={18} aria-hidden="true" /> : <Moon size={18} aria-hidden="true" />}
           </button>
 
+          {/* موقتاً غیرفعال شد (فقط فرانت): ورود و ثبت‌نام نمایش داده نشود
           {!authLoading && !student ? (
             <>
               <NavLink to="/login" className={authLinkClass}>
@@ -131,6 +132,7 @@ export default function Header() {
               </NavLink>
             </>
           ) : null}
+          */}
 
           {!authLoading && student ? (
             <>
@@ -176,6 +178,7 @@ export default function Header() {
           </NavLink>
         ))}
 
+        {/* موقتاً غیرفعال شد (فقط فرانت): ورود و ثبت‌نام موبایل نمایش داده نشود
         {!authLoading && !student ? (
           <div className="mobile-auth-row">
             <NavLink to="/login" className="mobile-auth-link">
@@ -188,6 +191,7 @@ export default function Header() {
             </Link>
           </div>
         ) : null}
+        */}
 
         {!authLoading && student ? (
           <div className="mobile-auth-row">

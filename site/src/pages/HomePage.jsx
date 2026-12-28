@@ -71,20 +71,20 @@ export default function HomePage() {
             <div className="hero-frame">
               <img src={imageUrl('atelier.jpg')} alt="کارگاه آموزشگاه نقش و نمک" fetchPriority="high" decoding="async" />
             </div>
-            <div className="float-card float-card-top">
+            <Link to="/departments" className="float-card float-card-top" aria-label="مشاهده دپارتمان‌های آموزشی">
               <span className="float-icon">✦</span>
               <div>
                 <strong>۳ دپارتمان تخصصی</strong>
                 <small>پوشاک، صنایع غذایی، صنایع دستی</small>
               </div>
-            </div>
-            <div className="float-card float-card-bottom">
+            </Link>
+            <Link to="/discounts" className="float-card float-card-bottom" aria-label="مشاهده دوره‌های دارای تخفیف ویژه">
               <span className="float-icon">٪</span>
               <div>
                 <strong>تخفیف‌های ویژه</strong>
                 <small>قیمت‌های به‌روز از پنل مدیریت</small>
               </div>
-            </div>
+            </Link>
           </div>
         </div>
       </section>
